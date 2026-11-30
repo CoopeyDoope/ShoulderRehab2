@@ -371,8 +371,8 @@ function lastDone(id,before=TODAY()){
   return null;
 }
 function slotDoneCount(sl){return sl?sl.picks.filter(id=>sl.done[id]).length:0;}
-function dayCounts(k){const d=peekDay(k);if(!d)return false;return ['am','pm'].some(s=>{const sl=d[s];if(!sl)return false;const c=slotDoneCount(sl);return c>=3||(c>0&&c===sl.picks.length);});}
-function dayDoneTotal(k){const d=peekDay(k);if(!d)return 0;return ['am','pm'].reduce((a,s)=>a+slotDoneCount(d[s]),0);}
+function dayCounts(k){const d=peekDay(k);if(!d)return false;if(d.gym)return true;return ['am','pm'].some(s=>{const sl=d[s];if(!sl)return false;const c=slotDoneCount(sl);return c>=3||(c>0&&c===sl.picks.length);});}
+function dayDoneTotal(k){const d=peekDay(k);if(!d)return 0;return ['am','pm'].reduce((a,s)=>a+slotDoneCount(d[s]),0)+(d.gym?3:0);}
 function isLoadType(t){if(t==='hard'||t==='strength')return true;const tp=TEMPLATES.find(x=>x.id===t);return !!(tp&&tp.load);}
 function dayLoaded(k){const d=peekDay(k);if(!d)return false;return ['am','pm'].some(s=>{const sl=d[s];return sl&&isLoadType(sl.type)&&slotDoneCount(sl)>0;})||!!d.gym;}
 function dayPain(k){const d=peekDay(k);if(!d)return {b:null,a:null};let b=null,a=null;for(const s of ['am','pm']){const sl=d[s];if(!sl)continue;if(sl.pb!=null&&b==null)b=sl.pb;if(sl.pa!=null)a=sl.pa;}return {b,a};}
