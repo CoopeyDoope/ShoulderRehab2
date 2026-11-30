@@ -233,7 +233,7 @@ const I = {
 const EX = [
  // ---- PhysioWakefield shoulder class (Oct 2026) ----
  {id:'p1',n:'Incline push-up',type:'body',tier:'med',src:'physio',kind:'timed',uni:false,cues:['Hands on a bench or stairs, body in one straight line','Lower until your chest nearly touches, then push back up','Brace your abs and keep your head in line, chin not poking forward']},
- {id:'p2',n:'Side-lying external rotation',type:'weight',tier:'med',src:'physio',kind:'timed',uni:true,cues:['Lie on your good side, rolled towel between elbow and ribs','Elbow bent 90°, rotate the forearm up to lift the weight','Keep your trunk still, no rolling back to help']},
+ {id:'p2',n:'Side-lying external rotation',type:'weight',tier:'med',src:'physio',kind:'timed',uni:true,cues:['Lie on your LEFT side, head on a pillow. Knees slightly bent for balance','Right elbow bent 90°, upper arm resting on your side with a rolled towel between elbow and ribs','Start with the forearm across your belly, holding a light weight (0.5–2 kg or a tin)','Keeping the elbow pinned on the towel, rotate the forearm up like a door on a hinge, as far as comfortable','Lower slowly over 2–3 sec. You should feel it at the back of the shoulder','Don\'t let the elbow lift or your body roll backwards']},
  {id:'p3',n:'90/90 external rotation',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:true,cues:['Upper arm out at shoulder height, elbow bent 90°','Rotate the weight up without letting the elbow move','Lower slowly and repeat']},
  {id:'p4',n:'Scaption with weights',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:['Arms at your sides, thumbs up, shoulders down and back','Raise the arms at about 45° forward of your sides, up to shoulder height','Lower under control']},
  {id:'p5',n:'Band abduction to 90°',type:'band',tier:'med',src:'physio',kind:'timed',uni:true,cues:['Stand on one end of the band, thumb up, elbow straight','Lift the arm out to the side up to shoulder height, or just before pain','Lower slowly']},
@@ -251,7 +251,7 @@ const EX = [
  {id:'p17',n:'Lying flexion to 90°',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:false,cues:['On your back, knees bent, arms by your sides','Raise arms until they point at the ceiling','Lower under control']},
  {id:'p18',n:'Lying flexion overhead',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:false,cues:['On your back, knees bent, palms up','Arc the arms overhead as far as comfortable, chin tucked','Progress by holding a stick']},
  {id:'p19',n:'Stick-assisted flexion',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:false,cues:['Stand holding a stick in both hands, palms down','Let the good arm lift the sore arm toward the ceiling','Full range, the effort comes from the good arm']},
- {id:'p20',n:'Side-lying abduction',type:'body',tier:'med',src:'physio',kind:'timed',uni:true,cues:['Lie on your good side, top arm along your body','Draw the shoulder tip back, raise the arm to 90° or as high as comfortable','Return slowly']},
+ {id:'p20',n:'Side-lying abduction',type:'body',tier:'med',src:'physio',kind:'timed',uni:true,cues:['Lie on your LEFT side, head on a pillow, knees slightly bent','Right arm straight, resting along your side, palm on your thigh','Draw the shoulder tip slightly back and down. Don\'t shrug','Raise the straight arm up and out until it points at the ceiling (90°), or as high as comfortable','Lower slowly back to your thigh','Works the top of the shoulder (your problem area). No weight to start, keep pain at 3/10 or below']},
  {id:'p21',n:'Brugger posture hold',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:false,cues:['Arms relaxed by your sides','Turn thumbs backward to open the chest, squeeze shoulder blades together','Chin tucked, hold']},
  {id:'p22',n:'Dumbbell front raise',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:['Feet shoulder-width, dumbbells by your sides','Raise one arm forward to shoulder height','Alternate arms']},
  {id:'p23',n:'Dumbbell lateral raise',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:['Small weights, elbows slightly bent','Raise out to the sides, no higher than shoulder height','Lower and repeat']},
@@ -345,6 +345,15 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast(
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 const ui = {tab:'today',slot:new Date().getHours()<12?'am':'pm',sheet:null,libFilter:'all',libQ:'',lift:'L1'};
+
+/* ============================ PHOTOS (IndexedDB) ============================ */
+const photoCache={};let pdb=null;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('shoulderPhotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function loadPhotos(){try{pdb=await openDB();const tx=pdb.transaction('p');const st=tx.objectStore('p');const req=st.openCursor();req.onsuccess=()=>{const c=req.result;if(c){photoCache[c.key]=c.value;c.continue();}else{if(ui.sheet)renderSheet();}};}catch(e){}}
+function putPhoto(id,data){photoCache[id]=data;try{pdb.transaction('p','readwrite').objectStore('p').put(data,id);}catch(e){}}
+function delPhoto(id){delete photoCache[id];try{pdb.transaction('p','readwrite').objectStore('p').delete(id);}catch(e){}}
+function resizeImage(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=900,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);res(c.toDataURL('image/jpeg',.82));};img.onerror=rej;img.src=URL.createObjectURL(file);});}
+loadPhotos();
 
 /* ============================ HELPERS ============================ */
 const $=s=>document.querySelector(s);
@@ -457,11 +466,11 @@ const A = {
   openEx(el){openSheet({t:'ex',id:el.dataset.id});},
   shuffle(){const sl=slotOf(TODAY(),ui.slot);const keep=sl.picks.filter(id=>sl.done[id]);const pool=allEx().filter(e=>e.tier===sl.type&&!keep.includes(e.id));
     const n=ui.slot==='am'?3:4;const sh=pool.sort(()=>Math.random()-.5).map(e=>e.id);sl.picks=keep.concat(sh).slice(0,Math.max(n,keep.length));save();render();},
-  swap(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const cur=ex(id);const pool=allEx().filter(e=>e.tier===cur.tier&&e.src===cur.src&&!sl.picks.includes(e.id));if(!pool.length)return toast('No other '+tierLabel[cur.tier]+' exercises');
+  swap(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const cur=ex(id);const tier=['easy','med','hard'].includes(sl.type)?sl.type:cur.tier;const pool=allEx().filter(e=>e.tier===tier&&e.src!=='lift'&&!sl.picks.includes(e.id));if(!pool.length)return toast('No other '+tierLabel[tier]+' exercises');
     const nx=pool[Math.floor(Math.random()*pool.length)];sl.picks[sl.picks.indexOf(id)]=nx.id;save();render();},
   remove(el){const sl=slotOf(TODAY(),ui.slot);sl.picks=sl.picks.filter(x=>x!==el.dataset.id);delete sl.done[el.dataset.id];save();closeSheet();render();},
   addTo(){openSheet({t:'add'});},
-  addPick(el){const sl=slotOf(TODAY(),ui.slot);if(!sl.type)sl.type='med';if(!sl.picks.includes(el.dataset.id))sl.picks.push(el.dataset.id);save();closeSheet();render();toast('Added to '+(ui.slot==='am'?'morning':'evening'));},
+  addPick(el){const sl=slotOf(TODAY(),ui.slot);if(!sl.type)sl.type='med';if(!sl.picks.includes(el.dataset.id))sl.picks.push(el.dataset.id);sl.manual=(sl.manual||[]).concat(el.dataset.id);save();closeSheet();render();toast('Added to '+(ui.slot==='am'?'morning':'evening'));},
   pain(el){openSheet({t:'pain',w:el.dataset.w});},
   setPain(el){const n=+el.dataset.n;const sl=slotOf(TODAY(),ui.slot);const w=ui.sheet.w;sl[w]=n;
     if(w==='pb'){const sug=suggestType(ui.slot,n);if(!sl.type||slotDoneCount(sl)===0){sl.type=sug;sl.picks=makePicks(sug,ui.slot);}if(n>=7)toast('Rest today. Gentle isometrics only if comfortable');else toast('Suggested: '+typeName(sug));}
@@ -495,6 +504,7 @@ const A = {
   newEx(){openSheet({t:'new'});},
   saveNew(){const n=$('#nn').value.trim();if(!n)return toast('Give it a name');const kind=$('#nk').dataset.v||'timed';
     S.custom.push({id:'c'+Date.now(),n,type:$('#nt').value,tier:$('#ntier').dataset.v||'easy',src:'custom',kind,uni:$('#nu').classList.contains('on'),cues:$('#nc').value.split('\n').map(s=>s.trim()).filter(Boolean),target:kind==='sets'?'3 × 12':undefined});save();closeSheet();render();toast('Exercise added');},
+  delPhoto(){if(confirm('Remove this photo?')){delPhoto(ui.sheet.id);renderSheet();render();}},
   delCustom(){const id=ui.sheet.id;if(!confirm('Delete this exercise?'))return;S.custom=S.custom.filter(e=>e.id!==id);save();closeSheet();render();},
   pickSeg(el){el.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');el.parentNode.dataset.v=el.dataset.v;},
   tog(el){el.classList.toggle('on');},
@@ -505,6 +515,7 @@ function typeName(t){const tp=TEMPLATES.find(x=>x.id===t);if(tp)return tp.n;retu
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.stopPropagation();f(el);}});
 document.addEventListener('change',e=>{const el=e.target;
   if(el.dataset.set!=null){const d=day();const en=d.entries[ui.sheet.id];const i=+el.dataset.set;en.sets[i][el.dataset.f]=el.value===''?'':+el.value;save();}
+  if(el.id==='photoIn'&&el.files[0]){const id=ui.sheet.id;resizeImage(el.files[0]).then(d=>{putPhoto(id,d);renderSheet();render();toast('Photo saved');}).catch(()=>toast('Couldn\'t read that image'));}
   if(el.id==='exkg'){const d=day();const en=d.entries[ui.sheet.id]=d.entries[ui.sheet.id]||{};en.kg=el.value===''?'':+el.value;save();}
   if(el.id==='goalIn'){const v=el.value;if(v==='')delete S.goals[ui.lift];else S.goals[ui.lift]=+v;save();render();}
   if(el.id==='imp'&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.days)throw 0;S=Object.assign(structuredClone(DEF),d);save();closeSheet();render();toast('Backup restored');}catch(err){toast('That file isn\'t a valid backup');}};r.readAsText(el.files[0]);}
@@ -549,6 +560,8 @@ function renderSheet(){
       <div class="row" style="margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep);gap:8px"><div class="grow h3">Rest timer</div><button class="btn grey sm" data-a="rest" data-s="60">60s</button><button class="btn grey sm" data-a="rest" data-s="90">90s</button><button class="btn grey sm" data-a="rest" data-s="120">2m</button></div>
       ${T&&T.id===e.id&&T.mode==='rest'?`<div class="timer"><div class="tring" style="width:150px;height:150px;margin-top:8px"><svg width="150" height="150" viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" stroke="var(--fill)" stroke-width="14" fill="none"/><circle id="tfg" class="fg" cx="105" cy="105" r="92" stroke="#5856D6" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${2*Math.PI*92}" stroke-dashoffset="0"/></svg><div class="tl"><div class="tt" id="tt" style="font-size:38px">0:00</div><div class="ts" id="tsub"></div></div></div></div>`:''}</div>`;
     }
+    h+=`<div class="sect">Photo</div><div class="card" style="padding:12px">${photoCache[e.id]?`<img src="${photoCache[e.id]}" style="width:100%;border-radius:12px;display:block" alt="">`:`<div class="empty" style="padding:14px">Add a photo of yourself in the position, or a screenshot from your physio's Wibbi page</div>`}
+    <div class="row" style="gap:8px;margin-top:10px"><label class="btn grey sm" style="flex:1">${photoCache[e.id]?'Replace photo':'Add photo'}<input type="file" accept="image/*" id="photoIn" style="display:none"></label>${photoCache[e.id]?`<button class="btn red sm" data-a="delPhoto">Remove</button>`:''}</div></div>`;
     h+=`<div class="sect">How to</div><div class="card"><ol class="cues">${e.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div>`;
     if(['easy','med','hard'].includes(e.tier)||e.src==='physio')h+=`<div class="sect">Difficulty group</div><div class="seg">${['easy','med','hard'].map(t=>`<button class="${e.tier===t?'on':''}" data-a="setTier" data-v="${t}">${tierLabel[t]}</button>`).join('')}</div>`;
     h+=`<button class="btn ${isDone?'grey':'green'}" data-a="doneBtn" style="margin-top:8px">${isDone?'Done ✓ (tap to undo)':'Mark as done'}</button>`;
@@ -587,7 +600,7 @@ function renderSheet(){
 /* ============================ VIEWS ============================ */
 function exRow(e,{a='openEx',sl=null,tt=null,check=false}={}){
   const done=sl&&sl.done[e.id];
-  return `<div class="item ${done?'done':''}">${check?`<button class="check ${done?'on':''}" data-a="toggle" data-id="${e.id}">${I.check}</button>`:''}<div class="ico t-${e.type}" data-a="${a}" data-id="${e.id}">${I[e.type]}</div><div class="grow" data-a="${a}" data-id="${e.id}"><div class="name">${esc(e.n)}</div><div class="meta">${esc(targetText(e,tt))}${e.caution?' · ⚠️':''}</div></div>${check&&!done&&!TEMPLATES.find(t=>t.id===sl.type)?`<button class="iconbtn" style="width:30px;height:30px;background:none;color:var(--ter)" data-a="swap" data-id="${e.id}">${I.swap}</button>`:`<span data-a="${a}" data-id="${e.id}">${I.chev}</span>`}</div>`;
+  return `<div class="item ${done?'done':''}">${check?`<button class="check ${done?'on':''}" data-a="toggle" data-id="${e.id}">${I.check}</button>`:''}${photoCache[e.id]?`<div class="ico" data-a="${a}" data-id="${e.id}" style="background:url('${photoCache[e.id]}') center/cover"></div>`:`<div class="ico t-${e.type}" data-a="${a}" data-id="${e.id}">${I[e.type]}</div>`}<div class="grow" data-a="${a}" data-id="${e.id}"><div class="name">${esc(e.n)}</div><div class="meta">${esc(targetText(e,tt))}${e.caution?' · ⚠️':''}</div></div>${check&&!done&&!TEMPLATES.find(t=>t.id===sl.type)?`<button class="iconbtn" style="width:30px;height:30px;background:none;color:var(--ter)" data-a="swap" data-id="${e.id}">${I.swap}</button>`:`<span data-a="${a}" data-id="${e.id}">${I.chev}</span>`}</div>`;
 }
 function ringSVG(frac,size=96,sw=12,col='#FF2D55'){const r=(size-sw)/2,C=2*Math.PI*r;return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-opacity=".18" stroke-width="${sw}" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,frac))}" style="transition:stroke-dashoffset .8s"/></svg>`;}
 
@@ -616,6 +629,8 @@ function viewToday(){
   // type chips
   const sug=suggestType(ui.slot,pb);
   if(!sl.type){sl.type=sug;sl.picks=makePicks(sug,ui.slot);save();}
+  if(['easy','med','hard'].includes(sl.type)){const man=sl.manual||[];const ok=sl.picks.filter(id=>{const e=ex(id);return e&&(sl.done[id]||man.includes(id)||e.tier===sl.type);});
+    if(ok.length!==sl.picks.length){sl.picks=makePicks(sl.type,ui.slot,ok);save();}}
   const types=[['easy','Easy','c-easy'],['med','Medium','c-med'],['hard','Hard','c-hard'],['strength','Strength','c-strength']];
   const isTpl=TEMPLATES.find(t=>t.id===sl.type&&t.id!=='strength');
   h+=`<div class="row between" style="margin:0 4px 8px"><div class="eyebrow">Session</div><div class="small">Suggested: <b style="color:var(--blue)">${typeName(sug)}</b>${pb==null?' (rate pain to refine)':''}</div></div>`;
@@ -651,7 +666,8 @@ function viewPlan(){
   <div class="h3" style="color:#C93400;margin-top:10px">Later (Phase 4–5)</div><ul class="bul"><li>DB bench press, light DB overhead press</li><li>Pull-ups / chin-ups, assisted first</li></ul>
   <div class="h3" style="color:#D70015;margin-top:10px">Avoid or limit for good</div><ul class="bul"><li>Upright rows</li><li>Behind-the-neck press or pulldown</li><li>Heavy barbell bench with flared elbows</li><li>Deep dips</li></ul></div>`;
   h+=`<div class="sect">See your physio or GP if</div><div class="card"><ul class="bul"><li>Sudden new weakness</li><li>Pain that doesn't settle with rest</li><li>Night pain waking you (worse than usual)</li><li>New clicking, catching or locking</li><li>Numbness or tingling down the arm</li></ul></div>
-  <p class="small" style="text-align:center;margin:10px 0 0">PhysioWakefield · 01924 898 784</p>`;
+  <a class="btn grey" href="https://login.wibbi.com" target="_blank" rel="noopener" style="text-decoration:none;margin-top:6px">▶︎ Open my physio programme (Wibbi)</a>
+  <p class="small" style="text-align:center;margin:10px 0 0">PhysioWakefield · 01924 898 784 · Client ID on your sheet</p>`;
   return h;
 }
 
