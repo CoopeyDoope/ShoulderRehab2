@@ -166,6 +166,7 @@ button{background:none;border:0;cursor:pointer}
 .heat i.flare{box-shadow:inset 0 0 0 2px var(--red)}
 .heat i.today{outline:2px solid var(--blue);outline-offset:1px}
 .heat i.fut{opacity:.35}
+.heat i.rest{background:#D6D5FF}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--sec);margin-top:10px;align-items:center;flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:5px}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
@@ -390,8 +391,15 @@ function dayFlare(k){const d=peekDay(k);if(!d)return null;
   for(const s of ['am','pm']){const sl=d[s];if(sl&&sl.pb!=null&&sl.pa!=null&&sl.pa-sl.pb>=2)return `Pain rose ${sl.pb}→${sl.pa} during session`;}
   const p=dayPain(k);if(p.b!=null&&p.b>=5)return `Started the day at ${p.b}/10`;
   return null;}
-function streak(){let n=0,d=new Date();if(!dayCounts(dk(d)))d=addDays(d,-1);while(dayCounts(dk(d))){n++;d=addDays(d,-1);}return n;}
-function bestStreak(){const ks=Object.keys(S.days).filter(dayCounts).sort();let best=0,cur=0,prev=null;for(const k of ks){cur=(prev&&dk(addDays(parseK(prev),1))===k)?cur+1:1;best=Math.max(best,cur);prev=k;}return best;}
+const MAX_REST=2;
+function plannedRest(k){return S.settings.week[parseK(k).getDay()]==='rest';}
+function restCandidate(k){const d=peekDay(k);if(dayCounts(k))return false;if(d&&d.rest)return true;return plannedRest(k)&&k<=TODAY();}
+function restsInWeekUpTo(k){const ws=weekStart(parseK(k));let n=0;for(let i=0;i<7;i++){const j=dk(addDays(ws,i));if(j>k)break;if(restCandidate(j))n++;}return n;}
+function restOk(k){return restCandidate(k)&&restsInWeekUpTo(k)<=MAX_REST;}
+function firstKey(){const ks=Object.keys(S.days).sort();return ks[0]||TODAY();}
+function streak(){let n=0,d=new Date();const f=firstKey();if(!dayCounts(dk(d))&&!restOk(dk(d)))d=addDays(d,-1);
+  while(dk(d)>=f){const k=dk(d);if(dayCounts(k))n++;else if(!restOk(k))break;d=addDays(d,-1);}return n;}
+function bestStreak(){let best=0,cur=0;const t=TODAY();for(let d=parseK(firstKey());dk(d)<=t;d=addDays(d,1)){const k=dk(d);if(dayCounts(k)){cur++;best=Math.max(best,cur);}else if(restOk(k)){}else if(k!==t)cur=0;}return Math.max(best,streak());}
 function weekStart(d=new Date()){const x=new Date(d);const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);x.setHours(0,0,0,0);return x;}
 function weekCount(){const s=weekStart();let n=0;for(let i=0;i<7;i++)if(dayCounts(dk(addDays(s,i))))n++;return n;}
 
@@ -476,6 +484,8 @@ const A = {
     if(w==='pb'){const sug=suggestType(ui.slot,n);if(!sl.type||slotDoneCount(sl)===0){sl.type=sug;sl.picks=makePicks(sug,ui.slot);}if(n>=7)toast('Rest today. Gentle isometrics only if comfortable');else toast('Suggested: '+typeName(sug));}
     save();closeSheet();render();},
   check(el){day().check=el.dataset.v;save();if(el.dataset.v==='worse')toast('Noted. Drop the load ~20% next strength session');render();},
+  restDay(){const d=day();if(d.rest){d.rest=false;save();render();return;}d.rest=true;
+    if(restsInWeekUpTo(TODAY())>MAX_REST){d.rest=false;toast('Already '+MAX_REST+' rest days this week');return;}save();toast('Rest day logged. Streak safe 😴');render();},
   gym(){const d=day();d.gym=!d.gym;save();toast(d.gym?'Gym session logged (counts as a load day)':'Gym session removed');render();},
   tStart(){const e=ex(ui.sheet.id);if(T&&T.id===e.id&&T.mode==='ex'&&T.running)pauseTimer();else startTimer(e.id,60,!!e.uni,'ex');},
   tReset(){resetTimer();},
@@ -610,7 +620,7 @@ function viewToday(){
   let h=`<div class="head"><div><div class="eyebrow">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</div><div class="ltitle">Today</div></div><button class="iconbtn" data-a="settings">${I.gear}</button></div>`;
   h+=`<div class="card hero"><div class="ring">${ringSVG(wc/tgt)}<div class="rl"><div><b>${wc}<span style="font-size:15px;color:var(--sec)">/${tgt}</span></b><span>THIS WEEK</span></div></div></div>
     <div class="grow"><div class="row" style="gap:18px"><div class="stat"><div class="num">${st}<small> ${st===1?'day':'days'}</small></div><div class="small">🔥 Streak</div></div><div class="stat"><div class="num">${dayDoneTotal(k)}</div><div class="small">Done today</div></div></div>
-    <div class="small" style="margin-top:8px">${dayCounts(k)?'✅ Today counts. Nice.':'3 exercises in either session keeps the streak.'}</div></div></div>`;
+    <div class="small" style="margin-top:8px">${dayCounts(k)?'✅ Today counts. Nice.':restOk(k)?'😴 Rest day. Streak is safe.':'3 exercises in either session keeps the streak.'}</div></div></div>`;
   // morning-after check
   const y=dk(addDays(now,-1));
   if(dayLoaded(y)&&!d.check){h+=`<div class="card fade"><div class="h3">How's the shoulder vs yesterday?</div><div class="small" style="margin:2px 0 12px">You loaded it yesterday. This is the 24-hour check.</div><div class="row" style="gap:8px"><button class="btn grey sm" style="flex:1" data-a="check" data-v="better">👍 Better</button><button class="btn grey sm" style="flex:1" data-a="check" data-v="same">😐 Same</button><button class="btn grey sm" style="flex:1;color:var(--red)" data-a="check" data-v="worse">👎 Worse</button></div></div>`;}
@@ -643,6 +653,8 @@ function viewToday(){
   if(tot&&done===tot&&pa==null)h+=`<button class="btn" data-a="pain" data-w="pa">Rate pain after session</button>`;
   // gym
   h+=`<div class="card row" style="margin-top:14px"><div class="ico t-weight">${I.weight}</div><div class="grow"><div class="h3">${d.gym?'Gym session logged':'Did shoulders at the gym?'}</div><div class="small">${d.gym?'Counts as a load day for the 48h rule':'Log it so the 48h rule knows'}</div></div><button class="btn ${d.gym?'grey':''} sm" data-a="gym">${d.gym?'Undo':'Log'}</button></div>`;
+  if(!dayCounts(k)){const rOk=restOk(k),used=restsInWeekUpTo(k)-(rOk?1:0);
+    h+=`<div class="card row"><div class="ico" style="background:linear-gradient(160deg,#8E8CFF,#5AC8FA);font-size:18px">😴</div><div class="grow"><div class="h3">${rOk?(d.rest?'Rest day':'Planned rest day'):'Need a rest day?'}</div><div class="small">${rOk?'Streak is safe today':`Keeps your streak · ${Math.max(0,MAX_REST-used)} of ${MAX_REST} left this week`}</div></div>${d.rest?`<button class="btn grey sm" data-a="restDay">Undo</button>`:rOk?'':`<button class="btn sm" style="background:#5856D6" data-a="restDay">Rest</button>`}</div>`;}
   return h;
 }
 
@@ -660,7 +672,7 @@ function viewPlan(){
   // templates
   h+=`<div class="sect">Training days</div><div class="card flush list">${['Your lifts','Phase 3 home','Phase 4 home','Gym'].map(g=>{const n=TEMPLATES.filter(t=>t.grp===g).length;const ic=g==='Gym'?'t-weight':g==='Your lifts'?'t-weight':'t-legs';return `<div class="item" data-a="tplPicker"><div class="ico ${ic}">${g.includes('home')?I.legs:I.weight}</div><div class="grow"><div class="name">${g}</div><div class="meta">${n} day${n>1?'s':''}</div></div>${I.chev}</div>`;}).join('')}</div>`;
   // rules
-  h+=`<div class="sect">Pain rules</div><div class="card"><ul class="bul"><li><b>During:</b> pain up to 3/10 is OK. It should feel like work, not pain.</li><li><b>Next morning:</b> back to your normal baseline. If it's worse, drop the load next time.</li><li><b>48 hours</b> between loaded sessions (lifts, hard set, gym).</li><li>Consistency beats intensity. An easy 3 still counts.</li></ul>
+  h+=`<div class="sect">Pain rules</div><div class="card"><ul class="bul"><li><b>During:</b> pain up to 3/10 is OK. It should feel like work, not pain.</li><li><b>Next morning:</b> back to your normal baseline. If it's worse, drop the load next time.</li><li><b>48 hours</b> between loaded sessions (lifts, hard set, gym).</li><li>Consistency beats intensity. An easy 3 still counts.</li><li><b>Rest days</b> (planned 😴 here, or the Rest button on Today) keep your streak, up to ${MAX_REST} a week.</li></ul>
   <div style="margin-top:12px">${ZONES.map(([lo,hi,l,c])=>`<div class="row" style="gap:10px;margin:6px 0"><div class="pn" style="width:44px;height:28px;font-size:13px;border-radius:8px;background:${painColor(lo)}">${lo}–${hi}</div><span style="font-size:15px">${l}</span></div>`).join('')}</div></div>`;
   h+=`<div class="sect">Gym return</div><div class="card"><div class="h3" style="color:#248A3D">Safe now</div><ul class="bul"><li>Cable and machine rows, chest press machine</li><li>Lat pulldown in front</li><li>Light dumbbells below shoulder height, all leg work</li></ul>
   <div class="h3" style="color:#C93400;margin-top:10px">Later (Phase 4–5)</div><ul class="bul"><li>DB bench press, light DB overhead press</li><li>Pull-ups / chin-ups, assisted first</li></ul>
@@ -725,8 +737,8 @@ function viewProgress(){
   h+=`<div class="stats3"><div class="card"><div class="stat"><div class="num">${st}</div><div class="small">🔥 Streak</div></div></div><div class="card"><div class="stat"><div class="num">${best}</div><div class="small">🏆 Best</div></div></div><div class="card"><div class="stat"><div class="num">${month}</div><div class="small">📅 ${m.toLocaleDateString('en-GB',{month:'short'})}</div></div></div></div>`;
   // heatmap 16 weeks
   const weeks=16;const start=addDays(weekStart(),-(weeks-1)*7);const tk=TODAY();let cells='';
-  for(let i=0;i<weeks*7;i++){const k=dk(addDays(start,i));const n=dayDoneTotal(k);const lv=n===0?'':n<3?'l1':n<6?'l2':'l3';cells+=`<i class="${lv} ${dayFlare(k)?'flare':''} ${k===tk?'today':''} ${k>tk?'fut':''}"></i>`;}
-  h+=`<div class="sect">Consistency · last 16 weeks</div><div class="card"><div class="heat">${cells}</div><div class="legend"><span><i class="dot" style="background:var(--fill2)"></i>None</span><span><i class="dot" style="background:#B7EBC4"></i>1–2</span><span><i class="dot" style="background:#5FD27D"></i>3–5</span><span><i class="dot" style="background:#25A244"></i>6+</span><span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--red)"></i>Flare</span></div><div class="small" style="margin-top:4px">Columns are weeks, Mon at top.</div></div>`;
+  for(let i=0;i<weeks*7;i++){const k=dk(addDays(start,i));const n=dayDoneTotal(k);const lv=n===0?(k<=tk&&restOk(k)?'rest':''):n<3?'l1':n<6?'l2':'l3';cells+=`<i class="${lv} ${dayFlare(k)?'flare':''} ${k===tk?'today':''} ${k>tk?'fut':''}"></i>`;}
+  h+=`<div class="sect">Consistency · last 16 weeks</div><div class="card"><div class="heat">${cells}</div><div class="legend"><span><i class="dot" style="background:var(--fill2)"></i>None</span><span><i class="dot" style="background:#B7EBC4"></i>1–2</span><span><i class="dot" style="background:#5FD27D"></i>3–5</span><span><i class="dot" style="background:#25A244"></i>6+</span><span><i class="dot" style="background:#D6D5FF"></i>Rest</span><span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--red)"></i>Flare</span></div><div class="small" style="margin-top:4px">Columns are weeks, Mon at top.</div></div>`;
   h+=`<div class="sect">Pain · last 30 days</div><div class="card">${painChart()}</div>`;
   // lifts
   const liftIds=['L1','L2','L3','L4','L5','p24','p23','p22','p4','p3','p2','g1','g2','g3','g4','g5','g6','h1'].concat(S.custom.filter(c=>c.kind==='sets').map(c=>c.id));
