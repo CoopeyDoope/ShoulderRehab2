@@ -260,7 +260,7 @@ const EX = [
  // ---- Your strength lifts (48h rule) ----
  {id:'L1',n:'Shoulder press',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 10–12',cues:["Sit or stand tall, dumbbells at shoulder height, palms forward or slightly turned in, elbows a little in front of your body", "Brace your abs and keep your ribs down so your back doesn't arch", "Press up until your arms are nearly straight. Don't lock out hard", "Lower over 2–3 sec back to shoulder height", "Your right side sets the pace"]},
  {id:'L2',n:'Banded row',type:'band',tier:'lift',src:'lift',kind:'sets',target:'3 × 12–15',cues:["Anchor the band at belly or chest height. Hold an end in each hand, arms straight", "Stand tall (or sit with legs out), a step back so the band is taut", "Pull your elbows back close to your ribs, squeezing your shoulder blades together", "Hold the squeeze 2 sec, then return slowly over 2–3 sec", "Shoulders stay down. No leaning back"]},
- {id:'L3',n:'Weighted row',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 10–12',cues:["Left knee and left hand on a bench or chair, back flat, right foot on the floor (mirror this for the left arm)", "Let the dumbbell hang straight down from the working shoulder", "Pull the dumbbell up towards your hip, elbow close to your side", "Squeeze the shoulder blade at the top, then lower slowly", "Don't twist your body to lift it", "Right side can stay lighter than left"]},
+ {id:'L3',n:'Dumbbell row',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 10–12',cues:["Left knee and left hand on a bench or chair, back flat, right foot on the floor (mirror this for the left arm)", "Let the dumbbell hang straight down from the working shoulder", "Pull the dumbbell up towards your hip, elbow close to your side", "Squeeze the shoulder blade at the top, then lower slowly", "Don't twist your body to lift it", "Right side can stay lighter than left"]},
  {id:'L4',n:'Lateral raise',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 12',cues:["Stand tall, dumbbells by your sides, slight bend in the elbows, thumbs neutral", "Raise your arms out to the sides, leading with the elbows", "Stop at shoulder height, no higher", "Lower slowly over 2–3 sec", "No shrugging or swinging. Drop the weight if you need momentum"]},
  {id:'L5',n:'Front raise',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 12',cues:["Stand tall, dumbbells by your sides, palms facing in, slight elbow bend", "Brace your abs, shoulders down", "Raise both arms (or one at a time) forward to shoulder height", "Lower under control over 2–3 sec", "No leaning back or swinging"]},
  // ---- Gym (later) ----
@@ -269,7 +269,8 @@ const EX = [
  {id:'g3',n:'Lat pulldown (front)',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit with your thighs locked under the pad, grip just wider than your shoulders", "Lean back slightly, chest up", "Pull the bar down in front to your upper chest, driving the elbows down and back", "Squeeze, then let the bar rise slowly until your arms are straight", "Always in front. Never behind the neck"]},
  {id:'g4',n:'Chest press machine',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Set the seat so the handles line up with the middle of your chest", "Back flat on the pad, feet flat, shoulder blades gently back", "Press forward until your arms are nearly straight", "Return slowly until your hands are level with your chest. Don't let the weight drag your shoulders forward", "Elbows about 45° from your body, not flared", "Your right side sets the pace"]},
  {id:'g5',n:'DB bench press',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 8–10',cues:["Lie on a flat bench, dumbbells above your chest, palms facing your feet or slightly in", "Feet flat, shoulder blades gently back and down", "Lower the dumbbells to the sides of your chest, elbows about 45° from your body", "Stop when the dumbbells reach chest level. Don't go deeper", "Press back up", "More shoulder-friendly than barbell bench"]},
- {id:'g6',n:'Cable / machine row',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit tall, feet on the platform, knees soft, holding the handle with arms straight", "Chest up, shoulders down", "Pull the handle to your belly, elbows close to your sides", "Squeeze your shoulder blades for 1–2 sec", "Return slowly without rounding forward or leaning back"]},
+ {id:'g6',n:'Seated row',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit tall, feet on the platform, knees soft, holding the handle with arms straight", "Chest up, shoulders down", "Pull the handle to your belly, elbows close to your sides", "Squeeze your shoulder blades for 1–2 sec", "Return slowly without rounding forward or leaning back"]},
+ {id:'g7',n:'Dumbbell shrugs',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 12–15',cues:["Stand tall, a dumbbell in each hand by your sides, palms facing in, chin gently tucked","Lift your shoulders straight up towards your ears","Pause 1–2 sec at the top","Lower slowly all the way down","Straight up and down, no rolling. Arms stay relaxed, no bending the elbows"]},
  // ---- Home training (Phase 3/4 plans) ----
  {id:'h1',n:'Floor press',type:'weight',tier:'train',src:'home',kind:'sets',cues:["Lie on the floor, knees bent, a dumbbell in each hand above your chest", "Lower the dumbbells until your upper arms touch the floor, elbows about 45° from your body", "Pause briefly, then press back up", "The floor limits the range, which protects the shoulder", "Phase 4: take 3 sec on the way down", "Right side can stay lighter"]},
  {id:'h2',n:'Band chest press',type:'band',tier:'train',src:'home',kind:'sets',cues:["Anchor the band behind you at chest height. Hold an end in each hand", "Step forward until the band is taut, in a staggered stance", "Start with your hands at chest level, elbows about 45° from your body", "Press forward until your arms are straight, then return slowly", "Don't let the band pull your shoulders forward at the back"]},
@@ -299,6 +300,7 @@ const EX = [
 
 const TEMPLATES = [
  {id:'strength',grp:'Your lifts',n:'Strength: your lifts',load:true,items:[['L1','3 × 10–12'],['L2','3 × 12–15'],['L3','3 × 10–12'],['L4','3 × 12'],['L5','3 × 12']]},
+ {id:'gymsun',grp:'Gym',n:'Gym: Sunday',load:true,items:[['L4','3 × 12'],['L5','3 × 12'],['L1','3 × 10–12'],['g6','3 × 10–12'],['L3','3 × 10–12'],['g7','3 × 12–15']]},
  {id:'gymday',grp:'Gym',n:'Gym: upper (later)',load:true,items:[['g4','3 × 10–12'],['g3','3 × 10–12'],['g6','3 × 10–12'],['g1','3 × 8–10'],['p2','1 min'],['g2','3 × max']]},
  {id:'p3d1',grp:'Phase 3 home',n:'Day 1: Upper (push)',load:true,items:[['h1','3 × 12'],['h2','3 × 15'],['p1','3 × 12–15'],['h3','3 × 15'],['p2','3 × 15']]},
  {id:'p3d2',grp:'Phase 3 home',n:'Day 2: Lower',items:[['h4','4 × 12'],['h5','4 × 12'],['h6','3 × 10 each'],['h7','3 × 15'],['h8','3 × 15']]},
@@ -410,11 +412,12 @@ function suggestType(slot,pain){
   if(slot==='am')return 'easy';
   const yLoaded=dayLoaded(dk(addDays(new Date(),-1)));
   const planned=S.settings.week[new Date().getDay()];
-  if(pain==null)return yLoaded?'easy':(planned==='lift'?'strength':'med');
+  const load=planned==='gym'?'gymsun':'strength';
+  if(pain==null)return yLoaded?'easy':(planned==='lift'||planned==='gym'?load:'med');
   if(pain>=5)return 'easy';
   if(pain>=3)return yLoaded?'easy':'med';
   if(yLoaded)return 'med';
-  return (planned==='lift'||planned==='gym')?'strength':'hard';
+  return (planned==='lift'||planned==='gym')?load:'hard';
 }
 function makePicks(type,slot,keep=[]){
   if(type==='strength'||TEMPLATES.find(t=>t.id===type)){const tp=TEMPLATES.find(t=>t.id===type);return tp.items.map(i=>i[0]);}
@@ -651,7 +654,8 @@ function viewToday(){
   if(['easy','med','hard'].includes(sl.type)){const man=sl.manual||[];const ok=sl.picks.filter(id=>{const e=ex(id);return e&&(sl.done[id]||man.includes(id)||e.tier===sl.type);});
     if(ok.length!==sl.picks.length){sl.picks=makePicks(sl.type,ui.slot,ok);save();}}
   const types=[['easy','Easy','c-easy'],['med','Medium','c-med'],['hard','Hard','c-hard'],['strength','Strength','c-strength']];
-  const isTpl=TEMPLATES.find(t=>t.id===sl.type&&t.id!=='strength');
+  if(S.settings.week[new Date().getDay()]==='gym'||sl.type==='gymsun')types.splice(3,0,['gymsun','Gym','c-strength']);
+  const isTpl=TEMPLATES.find(t=>t.id===sl.type&&t.id!=='strength'&&t.id!=='gymsun');
   h+=`<div class="row between" style="margin:0 4px 8px"><div class="eyebrow">Session</div><div class="small">Suggested: <b style="color:var(--blue)">${typeName(sug)}</b>${pb==null?' (rate pain to refine)':''}</div></div>`;
   h+=`<div class="chips">${types.map(([v,l,c])=>`<button class="chip ${c} ${sl.type===v?'on':''} ${sug===v?'sugg':''}" data-a="type" data-v="${v}">${l}</button>`).join('')}<button class="chip c-train ${isTpl?'on':''}" data-a="tplPicker">${isTpl?esc(isTpl.n):'Training day…'}</button></div>`;
   // list
