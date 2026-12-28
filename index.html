@@ -232,6 +232,17 @@ const I = {
 // kind: 'timed' (class style, 1 min / 30s each side) or 'sets' (sets x reps x kg)
 // tier: easy | med | hard | lift | train ; src: physio | lift | home | gym | custom
 const EX = [
+ // ---- Core programme (Dec 2026 update). lo/hi = rep range, step = kg jump ----
+ {id:'r1',n:'Side-lying external rotation (sets)',type:'weight',tier:'lift',src:'core',kind:'sets',uni:true,target:'3 × 8–15',lo:8,hi:15,step:.5,cues:["Lie on your LEFT side, head on a pillow, knees slightly bent","Right elbow bent 90°, rolled towel between elbow and ribs","Start with the forearm across your belly, light dumbbell in hand","Rotate the forearm up over 2 sec, as far as comfortable. Pause 1 sec","Lower over 3 sec. You should feel it at the back of the shoulder","Finish each set with 2–4 good reps left in you","Easier: band external rotation standing, or the isometric version"]},
+ {id:'r2',n:'Band internal rotation',type:'band',tier:'lift',src:'core',kind:'sets',uni:true,target:'3 × 10–15',lo:10,hi:15,cues:["Anchor the band at elbow height on your RIGHT side. Hold it in your right hand","Right elbow bent 90°, rolled towel between elbow and ribs","Start with the forearm pointing forward or slightly out, only as far as comfortable","Pull your hand in towards your belly over 2 sec. Pause 1 sec","Return over 2–3 sec. Don't let the band snap your arm outwards","Elbow stays on the towel, shoulder doesn't roll forward","Easier: isometric internal rotation"]},
+ {id:'r3',n:'Scaption, thumbs up (sets)',type:'weight',tier:'lift',src:'core',kind:'sets',target:'3 × 8–12',lo:8,hi:12,step:.5,cues:["Stand tall, light dumbbells by your sides, thumbs pointing up","Raise both arms on a diagonal, about halfway between straight ahead and straight out to the side","Take 2 sec up, stop at shoulder height or before any pinch, pause 1 sec","Lower over 3 sec","Keep thumbs up throughout. Thumbs down is the position that hurt before","Don't shrug or lean back","Easier: stop at 60°, or go lighter"]},
+ {id:'r4',n:'Incline push-up plus',type:'body',tier:'lift',src:'core',kind:'sets',target:'3 × 8–12',lo:8,hi:12,cues:["Hands on a bench, worktop or stairs, slightly wider than shoulders, body in one straight line","Lower over 2 sec, elbows about 45° from your body","Push up until your arms are straight","Then the 'plus': keep the arms straight and push a little further, so your shoulder blades slide apart round your ribs","Hold 1 sec, let the blades come back together, then start the next rep","Easier: hands on a wall. Harder: a lower surface"]},
+ {id:'r6',n:'Cross-body stretch',type:'mobility',tier:'easy',src:'core',kind:'timed',uni:true,caution:'Mild stretch only. If it pinches at the front or top of the shoulder, use a gentler angle or skip it.',cues:["Lie on your RIGHT side with the right arm out in front at just below shoulder height, elbow bent. Your body weight keeps the shoulder blade still","Not comfortable lying on it? Do it standing instead, with your back against a wall","Use your left hand to draw the right arm gently across your chest","You should feel a mild stretch at the back of the shoulder","Hold 30 sec, relax, and repeat for the minute"]},
+ {id:'r7',n:'Hand-behind-back slide',type:'mobility',tier:'easy',src:'core',kind:'timed',uni:true,caution:'This movement was painful for you before. Keep it gentle and stop short of pain. Don\'t pull hard with the towel.',cues:["Hold a towel over your left shoulder and take the bottom end behind your back with your right hand","Use the left hand to slide the right hand slowly up your back","Stop at the first mild stretch. Pause 1–2 sec","Slide back down slowly","About 10 easy reps, rest, then repeat for the minute"]},
+ {id:'r8',n:'Upper back extension over chair',type:'mobility',tier:'easy',src:'core',kind:'timed',uni:false,cues:["Sit in a sturdy chair with the top of the backrest just below your shoulder blades","Support your head with your hands, or cross your arms over your chest if that's kinder on the shoulder","Gently lean your upper back over the chair as you breathe out","Pause, then return. About 10 slow reps","Move from the upper back, not the lower back"]},
+ {id:'g8',n:'Cable external rotation',type:'weight',tier:'lift',src:'gym',kind:'sets',uni:true,target:'3 × 10–15',lo:10,hi:15,step:1.25,cues:["Cable at elbow height on your LEFT side, handle in your right hand","Right elbow bent 90° and tucked to your side with a rolled towel","Start on the lightest plate, forearm across your belly","Rotate the forearm outwards over 2 sec, pause, return over 3 sec","Don't twist your body to help"]},
+ {id:'g9',n:'Cable internal rotation',type:'weight',tier:'lift',src:'gym',kind:'sets',uni:true,target:'3 × 10–15',lo:10,hi:15,step:1.25,cues:["Cable at elbow height on your RIGHT side, handle in your right hand","Right elbow bent 90° and tucked to your side with a rolled towel","Start on the lightest plate, forearm pointing forward","Pull your hand in towards your belly over 2 sec, pause, return over 3 sec","Don't let the shoulder roll forward"]},
+ {id:'g10',n:'Landmine press (half-kneeling)',type:'weight',tier:'lift',src:'gym',kind:'sets',uni:true,target:'3 × 8–12',lo:8,hi:12,step:1.25,caution:'A halfway step to overhead pressing. Get your physio\'s OK first, and don\'t do it on the same day as the shoulder press.',cues:["Right knee on a pad, left foot in front. Hold the end of the bar at your right shoulder","Brace your abs and squeeze your right glute","Press the bar up and forward at an angle until your arm is nearly straight","Let the shoulder blade reach forward at the top","Lower over 3 sec"]},
  // ---- PhysioWakefield shoulder class (Oct 2026) ----
  {id:'p1',n:'Incline push-up',type:'body',tier:'med',src:'physio',kind:'timed',uni:false,cues:["Hands on a bench, worktop or stairs, slightly wider than shoulders. Walk your feet back so your body is one straight line", "Brace your abs and squeeze your glutes so your hips don't sag", "Lower your chest towards the edge over 2 sec, elbows about 45° from your body, not flared", "Push back up until your arms are straight", "Keep your head in line, chin not poking forward", "Higher surface = easier, lower surface = harder"]},
  {id:'p2',n:'Side-lying external rotation',type:'weight',tier:'med',src:'physio',kind:'timed',uni:true,cues:['Lie on your LEFT side, head on a pillow. Knees slightly bent for balance','Right elbow bent 90°, upper arm resting on your side with a rolled towel between elbow and ribs','Start with the forearm across your belly, holding a light weight (0.5–2 kg or a tin)','Keeping the elbow pinned on the towel, rotate the forearm up like a door on a hinge, as far as comfortable','Lower slowly over 2–3 sec. You should feel it at the back of the shoulder','Don\'t let the elbow lift or your body roll backwards']},
@@ -246,7 +257,7 @@ const EX = [
  {id:'p11',n:'Isometric external rotation',type:'iso',tier:'easy',src:'physio',kind:'timed',uni:true,cues:["Stand side-on to a wall or door frame, right elbow bent 90° and tucked to your side", "Place the back of your wrist against the wall", "Push outward as if rotating your hand away from your belly. Nothing should move", "Hold about 30 sec at 50% effort or less, relax, and repeat for the minute", "Elbow stays tucked. Don't lean into the wall", "No wall handy? Resist with your left hand instead"]},
  {id:'p12',n:'Isometric abduction',type:'iso',tier:'easy',src:'physio',kind:'timed',uni:true,cues:["Stand with your right side next to a wall, arm straight down by your side", "Rest the back of your wrist against the wall (a folded towel makes it comfier)", "Press outward into the wall as if lifting the arm sideways. Nothing should move", "Hold about 30 sec at 50% effort or less, relax, and repeat for the minute", "Stand tall. Don't lean, shrug or use body weight"]},
  {id:'p13',n:'Shoulder shrugs',type:'weight',tier:'easy',src:'physio',kind:'timed',uni:false,cues:["Stand tall, a dumbbell in each hand by your sides, chin gently tucked", "Lift your shoulders straight up towards your ears", "Pause 1–2 sec at the top", "Lower slowly all the way down", "Straight up and down, no rolling. Arms stay relaxed"]},
- {id:'p14',n:'Pec minor stretch',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:true,cues:["Stand in a doorway. Right forearm on the frame, elbow bent 90° at or just below shoulder height", "Step forward with your right foot and gently turn your body away from the arm", "Stop when you feel a stretch across the chest or front of the shoulder", "Hold about 30 sec, breathing slowly, then relax and repeat", "Lower the elbow if you feel pinching or tingling"]},
+ {id:'p14',n:'Pec minor stretch',hide:true,type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:true,cues:["Stand in a doorway. Right forearm on the frame, elbow bent 90° at or just below shoulder height", "Step forward with your right foot and gently turn your body away from the arm", "Stop when you feel a stretch across the chest or front of the shoulder", "Hold about 30 sec, breathing slowly, then relax and repeat", "Lower the elbow if you feel pinching or tingling"]},
  {id:'p15',n:'Isometric flexion',type:'iso',tier:'easy',src:'physio',kind:'timed',uni:true,cues:["Face a wall, right elbow bent 90° at your side, hand in a loose fist", "Place the thumb side of your fist against the wall", "Push forward into the wall as if lifting the arm in front of you. Nothing should move", "Hold about 30 sec at 50% effort or less, relax, and repeat for the minute", "Body and head stay steady, shoulder down"]},
  {id:'p16',n:'Isometric extension',type:'iso',tier:'easy',src:'physio',kind:'timed',uni:true,cues:["Stand with your back to a wall, right arm by your side, elbow bent 90°", "Press the back of your elbow into the wall. Nothing should move", "Hold about 30 sec at 50% effort or less, relax, and repeat for the minute", "Keep your chest up and chin tucked. Don't let the shoulder roll forward", "Put a cushion behind the elbow if it's sore"]},
  {id:'p17',n:'Lying flexion to 90°',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:false,cues:["Lie on your back, knees bent, feet flat, arms by your sides", "Keeping your elbows straight, slowly raise both arms until they point at the ceiling", "Pause, then lower under control over 2–3 sec", "Lower back relaxed on the floor, shoulders away from your ears", "Add a light weight later when it's easy"]},
@@ -256,22 +267,22 @@ const EX = [
  {id:'p21',n:'Brugger posture hold',type:'mobility',tier:'easy',src:'physio',kind:'timed',uni:false,cues:["Sit towards the front of a chair, feet slightly wider than hips and turned out a little", "Tilt your pelvis slightly forward and lift your breastbone", "Let your arms hang and turn your palms forward and out (thumbs pointing back) to open the chest", "Draw your shoulder blades gently back and down", "Tuck your chin slightly and breathe normally", "Hold at about 50% effort, resting briefly if needed. Can also be done standing"]},
  {id:'p22',n:'Dumbbell front raise',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:["Stand tall, feet shoulder-width, a light dumbbell in each hand by your sides", "Brace your abs, shoulders down", "Raise one arm forward, elbow soft, up to shoulder height and no higher", "Lower over 2–3 sec, then switch arms", "No swinging or leaning back"]},
  {id:'p23',n:'Dumbbell lateral raise',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:["Stand tall with small dumbbells by your sides, elbows slightly bent", "Raise both arms out to the sides, leading with the elbows", "Stop at shoulder height, or earlier if it pinches", "Lower over 2–3 sec", "Don't shrug or swing. Keep the thumbs level, not tipped down"]},
- {id:'p24',n:'Tin can press',type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:["Stand tall holding a tin (or light weight) in each hand at shoulder height, elbows bent, palms forward", "Squeeze your glutes and brace your abs so your lower back doesn't arch", "Press up overhead until your arms are nearly straight", "Lower back to shoulder height under control over 2–3 sec", "Stop short of the top if the shoulder pinches"]},
+ {id:'p24',n:'Tin can press',hide:true,type:'weight',tier:'hard',src:'physio',kind:'timed',uni:false,cues:["Stand tall holding a tin (or light weight) in each hand at shoulder height, elbows bent, palms forward", "Squeeze your glutes and brace your abs so your lower back doesn't arch", "Press up overhead until your arms are nearly straight", "Lower back to shoulder height under control over 2–3 sec", "Stop short of the top if the shoulder pinches"]},
  {id:'p25',n:'Prone Y raise',type:'body',tier:'med',src:'physio',kind:'timed',uni:true,caution:'New for you. No weight, right arm only, no higher than shoulder height. Keep pain at 3/10 or below and stop if it pinches at the front or top of the shoulder. Don\'t add it on the same day as another change.',cues:["Lie face down on the bed with your right arm hanging off the edge", "Thumb pointing up", "Slowly raise the straight arm forward and out in a Y shape (about 45° from your head)", "Only to shoulder height or just below. Not high", "Lower slowly over 2–3 sec", "No weight to start. Add 0.5 kg later only if it stays comfortable"]},
  // ---- Your strength lifts (48h rule) ----
- {id:'L1',n:'Shoulder press',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 10–12',cues:["Sit or stand tall, dumbbells at shoulder height, palms forward or slightly turned in, elbows a little in front of your body", "Brace your abs and keep your ribs down so your back doesn't arch", "Press up until your arms are nearly straight. Don't lock out hard", "Lower over 2–3 sec back to shoulder height", "Your right side sets the pace"]},
- {id:'L2',n:'Banded row',type:'band',tier:'lift',src:'lift',kind:'sets',target:'3 × 12–15',cues:["Anchor the band at belly or chest height. Hold an end in each hand, arms straight", "Stand tall (or sit with legs out), a step back so the band is taut", "Pull your elbows back close to your ribs, squeezing your shoulder blades together", "Hold the squeeze 2 sec, then return slowly over 2–3 sec", "Shoulders stay down. No leaning back"]},
- {id:'L3',n:'Dumbbell row',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 10–12',cues:["Left knee and left hand on a bench or chair, back flat, right foot on the floor (mirror this for the left arm)", "Let the dumbbell hang straight down from the working shoulder", "Pull the dumbbell up towards your hip, elbow close to your side", "Squeeze the shoulder blade at the top, then lower slowly", "Don't twist your body to lift it", "Right side can stay lighter than left"]},
- {id:'L4',n:'Lateral raise',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 12',cues:["Stand tall, dumbbells by your sides, slight bend in the elbows, thumbs neutral", "Raise your arms out to the sides, leading with the elbows", "Stop at shoulder height, no higher", "Lower slowly over 2–3 sec", "No shrugging or swinging. Drop the weight if you need momentum"]},
- {id:'L5',n:'Front raise',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 12',cues:["Stand tall, dumbbells by your sides, palms facing in, slight elbow bend", "Brace your abs, shoulders down", "Raise both arms (or one at a time) forward to shoulder height", "Lower under control over 2–3 sec", "No leaning back or swinging"]},
+ {id:'L1',lo:8,hi:12,step:.5,n:'Shoulder press',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 8–12',cues:["Sit or stand tall, dumbbells at shoulder height, palms forward or slightly turned in, elbows a little in front of your body", "Brace your abs and keep your ribs down so your back doesn't arch", "Press up until your arms are nearly straight. Don't lock out hard", "Lower over 2–3 sec back to shoulder height", "Your right side sets the pace"]},
+ {id:'L2',lo:12,hi:15,n:'Banded row',type:'band',tier:'lift',src:'lift',kind:'sets',target:'3 × 12–15',cues:["Anchor the band at belly or chest height. Hold an end in each hand, arms straight", "Stand tall (or sit with legs out), a step back so the band is taut", "Pull your elbows back close to your ribs, squeezing your shoulder blades together", "Hold the squeeze 2 sec, then return slowly over 2–3 sec", "Shoulders stay down. No leaning back"]},
+ {id:'L3',lo:8,hi:12,step:1,n:'Dumbbell row',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 10–12',cues:["Left knee and left hand on a bench or chair, back flat, right foot on the floor (mirror this for the left arm)", "Let the dumbbell hang straight down from the working shoulder", "Pull the dumbbell up towards your hip, elbow close to your side", "Squeeze the shoulder blade at the top, then lower slowly", "Don't twist your body to lift it", "Right side can stay lighter than left"]},
+ {id:'L4',lo:10,hi:12,step:.5,n:'Lateral raise',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 12',cues:["Stand tall, dumbbells by your sides, slight bend in the elbows, thumbs neutral", "Raise your arms out to the sides, leading with the elbows", "Stop at shoulder height, no higher", "Lower slowly over 2–3 sec", "No shrugging or swinging. Drop the weight if you need momentum"]},
+ {id:'L5',lo:10,hi:12,step:.5,n:'Front raise',type:'weight',tier:'lift',src:'lift',kind:'sets',target:'3 × 12',cues:["Stand tall, dumbbells by your sides, palms facing in, slight elbow bend", "Brace your abs, shoulders down", "Raise both arms (or one at a time) forward to shoulder height", "Lower under control over 2–3 sec", "No leaning back or swinging"]},
  // ---- Gym (later) ----
  {id:'g1',n:'DB overhead press (gym)',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 8–10',cues:["Use light dumbbells, not a barbell. Start seated on a bench with an upright back for support", "Dumbbells at shoulder height, palms forward, elbows a little in front of your body", "Press up until your arms are nearly straight, without locking out hard", "Lower slowly back to shoulder height", "Keep your back against the pad and ribs down", "Stop if pain rises above 3/10"]},
  {id:'g2',n:'Pull-ups / chin-ups',type:'body',tier:'lift',src:'gym',kind:'sets',target:'3 × max',cues:["Start on the assisted machine or with a band. Log assistance as negative kg, e.g. −20", "Grip just wider than your shoulders, palms away (or facing you for chin-ups)", "Start from a dead hang, then draw your shoulder blades down first", "Pull until your chin is over the bar, driving your elbows down to your sides", "Lower slowly all the way. Full control, no kipping or swinging"]},
- {id:'g3',n:'Lat pulldown (front)',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit with your thighs locked under the pad, grip just wider than your shoulders", "Lean back slightly, chest up", "Pull the bar down in front to your upper chest, driving the elbows down and back", "Squeeze, then let the bar rise slowly until your arms are straight", "Always in front. Never behind the neck"]},
- {id:'g4',n:'Chest press machine',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Set the seat so the handles line up with the middle of your chest", "Back flat on the pad, feet flat, shoulder blades gently back", "Press forward until your arms are nearly straight", "Return slowly until your hands are level with your chest. Don't let the weight drag your shoulders forward", "Elbows about 45° from your body, not flared", "Your right side sets the pace"]},
+ {id:'g3',lo:8,hi:12,step:2.5,n:'Lat pulldown (front)',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit with your thighs locked under the pad, grip just wider than your shoulders", "Lean back slightly, chest up", "Pull the bar down in front to your upper chest, driving the elbows down and back", "Squeeze, then let the bar rise slowly until your arms are straight", "Always in front. Never behind the neck"]},
+ {id:'g4',lo:10,hi:12,step:2.5,n:'Chest press machine',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Set the seat so the handles line up with the middle of your chest", "Back flat on the pad, feet flat, shoulder blades gently back", "Press forward until your arms are nearly straight", "Return slowly until your hands are level with your chest. Don't let the weight drag your shoulders forward", "Elbows about 45° from your body, not flared", "Your right side sets the pace"]},
  {id:'g5',n:'DB bench press',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 8–10',cues:["Lie on a flat bench, dumbbells above your chest, palms facing your feet or slightly in", "Feet flat, shoulder blades gently back and down", "Lower the dumbbells to the sides of your chest, elbows about 45° from your body", "Stop when the dumbbells reach chest level. Don't go deeper", "Press back up", "More shoulder-friendly than barbell bench"]},
- {id:'g6',n:'Seated row',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit tall, feet on the platform, knees soft, holding the handle with arms straight", "Chest up, shoulders down", "Pull the handle to your belly, elbows close to your sides", "Squeeze your shoulder blades for 1–2 sec", "Return slowly without rounding forward or leaning back"]},
- {id:'g7',n:'Dumbbell shrugs',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 12–15',cues:["Stand tall, a dumbbell in each hand by your sides, palms facing in, chin gently tucked","Lift your shoulders straight up towards your ears","Pause 1–2 sec at the top","Lower slowly all the way down","Straight up and down, no rolling. Arms stay relaxed, no bending the elbows"]},
+ {id:'g6',lo:10,hi:12,step:2.5,n:'Seated row',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 10–12',cues:["Sit tall, feet on the platform, knees soft, holding the handle with arms straight", "Chest up, shoulders down", "Pull the handle to your belly, elbows close to your sides", "Squeeze your shoulder blades for 1–2 sec", "Return slowly without rounding forward or leaning back"]},
+ {id:'g7',lo:12,hi:15,step:1,n:'Dumbbell shrugs',type:'weight',tier:'lift',src:'gym',kind:'sets',target:'3 × 12–15',cues:["Stand tall, a dumbbell in each hand by your sides, palms facing in, chin gently tucked","Lift your shoulders straight up towards your ears","Pause 1–2 sec at the top","Lower slowly all the way down","Straight up and down, no rolling. Arms stay relaxed, no bending the elbows"]},
  // ---- Home training (Phase 3/4 plans) ----
  {id:'h1',n:'Floor press',type:'weight',tier:'train',src:'home',kind:'sets',cues:["Lie on the floor, knees bent, a dumbbell in each hand above your chest", "Lower the dumbbells until your upper arms touch the floor, elbows about 45° from your body", "Pause briefly, then press back up", "The floor limits the range, which protects the shoulder", "Phase 4: take 3 sec on the way down", "Right side can stay lighter"]},
  {id:'h2',n:'Band chest press',type:'band',tier:'train',src:'home',kind:'sets',cues:["Anchor the band behind you at chest height. Hold an end in each hand", "Step forward until the band is taut, in a staggered stance", "Start with your hands at chest level, elbows about 45° from your body", "Press forward until your arms are straight, then return slowly", "Don't let the band pull your shoulders forward at the back"]},
@@ -291,7 +302,7 @@ const EX = [
  {id:'h16',n:'Pallof press',type:'band',tier:'train',src:'home',kind:'sets',cues:["Anchor the band at chest height to your side. Stand side-on, holding the end with both hands at your chest", "Step away until it's taut, feet shoulder-width, knees soft", "Press your hands straight out in front of your chest, resisting the band pulling you round", "Hold 2 sec, then bring your hands back to your chest", "Do all reps, then turn and repeat facing the other way"]},
  {id:'h17',n:'Floor fly',type:'weight',tier:'train',src:'home',kind:'sets',cues:["Lie on your back, knees bent, light dumbbells above your chest, palms facing each other", "Keep a slight bend in the elbows", "Open your arms out to the sides in a wide arc", "Stop when your upper arms touch the floor", "Squeeze back up to the start, as if hugging a tree"]},
  {id:'h18',n:'Diamond push-up',type:'body',tier:'train',src:'home',kind:'sets',cues:["Hands under your chest, thumbs and index fingers touching to make a diamond", "On your knees if needed, otherwise toes, body in one straight line", "Lower your chest towards your hands, elbows tucked back along your sides", "Push back up", "Widen your hands if the shoulder complains"]},
- {id:'h19',n:'Prone Y raise',type:'body',tier:'train',src:'home',kind:'sets',cues:["Lie face down on the bed with your right arm hanging off the edge", "Thumb pointing up", "Slowly raise the straight arm forward and out in a Y shape (about 45° from your head)", "Only to shoulder height or just below. Not high", "Lower slowly. No weight to start, add 0.5 kg later"]},
+ {id:'h19',lo:8,hi:12,step:.5,n:'Prone Y raise',type:'body',tier:'train',src:'home',kind:'sets',cues:["Lie face down on the bed with your right arm hanging off the edge", "Thumb pointing up", "Slowly raise the straight arm forward and out in a Y shape (about 45° from your head)", "Only to shoulder height or just below. Not high", "Lower slowly. No weight to start, add 0.5 kg later"]},
  {id:'h20',n:'Band hammer curl',type:'band',tier:'train',src:'home',kind:'sets',cues:["Stand on the middle of the band, an end in each hand, palms facing each other", "Elbows pinned to your sides", "Curl your hands up towards your shoulders, keeping the palms facing in", "Lower slowly"]},
  {id:'h21',n:'Walking lunge',type:'legs',tier:'train',src:'home',kind:'sets',cues:["Stand tall, bodyweight or light dumbbells by your sides", "Step forward and lower until both knees are about 90°", "Front knee over the ankle, body upright", "Push through the front heel and bring the back foot through into the next step", "Keep going, alternating legs"]},
  {id:'h22',n:'Single-leg glute bridge',type:'legs',tier:'train',src:'home',kind:'sets',cues:["Lie on your back, one knee bent with the foot flat, the other leg straight", "Drive through the planted heel to lift your hips", "Keep your hips level. Don't let one side drop", "Squeeze at the top for 1–2 sec, then lower slowly", "Do all reps, then switch sides"]},
@@ -300,8 +311,14 @@ const EX = [
 ];
 
 const TEMPLATES = [
- {id:'strength',grp:'Your lifts',n:'Strength: your lifts',load:true,items:[['L1','3 × 10–12'],['L2','3 × 12–15'],['L3','3 × 10–12'],['L4','3 × 12'],['L5','3 × 12']]},
- {id:'gymsun',grp:'Gym',n:'Gym: Sunday',load:true,items:[['L4','3 × 12'],['L5','3 × 12'],['L1','3 × 10–12'],['g6','3 × 10–12'],['L3','3 × 10–12'],['g7','3 × 12–15']]},
+ {id:'strA',grp:'Core programme',n:'Strength A',load:true,warm:true,items:[['r1','3 × 8–15'],['r2','3 × 10–15'],['r3','3 × 8–12'],['L3','3 × 8–12 each'],['r4','3 × 8–12']]},
+ {id:'strB',grp:'Core programme',n:'Strength B',load:true,warm:true,items:[['r1','3 × 8–15'],['r2','3 × 10–15'],['h19','3 × 8–12'],['L3','3 × 8–12 each'],['L1','3 × 8–12']]},
+ {id:'gymsun',grp:'Core programme',n:'Gym',load:true,warm:true,items:[['g8','3 × 10–15'],['g9','3 × 10–15'],['g6','3 × 10–12'],['g3','3 × 8–12'],['r4','3 × 8–12']]},
+ {id:'light',grp:'Core programme',n:'Light',items:[['r6'],['r7'],['r8'],['p2']]},
+ {id:'morning',grp:'Core programme',n:'Morning',items:[['p19'],['p9'],['r6']]},
+ {id:'calm',grp:'Core programme',n:'Flare day',items:[['p10'],['p11'],['p12'],['p19']]},
+ {id:'strength',grp:'Your old lifts',n:'Old lifts',load:true,items:[['L1','3 × 10–12'],['L2','3 × 12–15'],['L3','3 × 10–12'],['L4','3 × 12'],['L5','3 × 12']]},
+ {id:'gymold',grp:'Your old lifts',n:'Old Sunday gym',load:true,items:[['L4','3 × 12'],['L5','3 × 12'],['L1','3 × 10–12'],['g6','3 × 10–12'],['L3','3 × 10–12'],['g7','3 × 12–15']]},
  {id:'gymday',grp:'Gym',n:'Gym: upper (later)',load:true,items:[['g4','3 × 10–12'],['g3','3 × 10–12'],['g6','3 × 10–12'],['g1','3 × 8–10'],['p2','1 min'],['g2','3 × max']]},
  {id:'p3d1',grp:'Phase 3 home',n:'Day 1: Upper (push)',load:true,items:[['h1','3 × 12'],['h2','3 × 15'],['p1','3 × 12–15'],['h3','3 × 15'],['p2','3 × 15']]},
  {id:'p3d2',grp:'Phase 3 home',n:'Day 2: Lower',items:[['h4','4 × 12'],['h5','4 × 12'],['h6','3 × 10 each'],['h7','3 × 15'],['h8','3 × 15']]},
@@ -335,14 +352,14 @@ const PHASES = [
  {n:'Calm it down',goal:'Settle irritation, not strengthen.',focus:['Pendulum swings twice daily','Heat for stiffness, ice if hot and sharp','Avoid overhead reaching, sleeping on the right side, heavy carrying'],crit:['Day-to-day ache back to baseline','Phone and driving comfortable']},
  {n:'Isometrics',goal:'Build tendon strength without movement.',focus:['Isometric ER, IR, abduction, flexion, extension','30–60s holds at ~50% effort','Must be pain-free'],crit:['Isometrics easy and pain-free for 1 week','Shoulder feels stable day to day']},
  {n:'Isotonics',goal:'Controlled movement with light load.',focus:['Side-lying and band external rotation','Band rows, pull-aparts at belly height','Light machines only, nothing overhead'],crit:['Light loaded work with no flare next day','Pull-aparts comfortable at shoulder height','Pain ≤2/10 most days']},
- {n:'Rebuild tolerance',goal:'Reintroduce overhead and functional movement, build muscle.',focus:['Physio class programme: easy / medium / hard','Your lifts every other day (48h rule)','Behind-back and overhead work, progressively'],crit:['Lifts progressing with no flares for 4 weeks','Overhead press with no pain next morning','Home weights feel too light']},
+ {n:'Rebuild tolerance',goal:'Reintroduce overhead and functional movement, build muscle.',focus:['Same core lifts each week: Strength A, Strength B, Gym','Light mobility on the days between','Overhead press held steady until your physio clears it'],crit:['Lifts progressing with no flares for 4 weeks','Overhead press with no pain next morning','Home weights feel too light']},
  {n:'Return to gym',goal:'Most exercises with good form.',focus:['Machines and cables first','DB bench, light DB overhead press','Pull-ups gradually (assisted first)'],crit:['Training 3×/week with no flares','Pull-ups started pain-free']}
 ];
 const WEEKTYPES = {lift:{e:'🏋️',l:'Lifts'},gym:{e:'🏟️',l:'Gym'},light:{e:'🌿',l:'Light'},rest:{e:'😴',l:'Rest'}};
 
 /* ============================ STATE ============================ */
 const KEY='shoulderRehab.v1';
-const DEF = {days:{},ov:{},custom:[],goals:{},settings:{weekTarget:5,phase:3,oneArm:'right',bands:'Extra light, Light, Medium, Heavy, Extra heavy',week:{0:'gym',1:'light',2:'lift',3:'light',4:'lift',5:'light',6:'rest'}},phaseChecks:{}};
+const DEF = {days:{},ov:{},custom:[],goals:{},settings:{weekTarget:5,phase:3,oneArm:'right',bands:'Extra light, Light, Medium, Heavy, Extra heavy',ohOk:false,acts:['Reaching or pressing overhead','Sleeping on my right side','Reaching behind my back'],week:{0:'gym',1:'light',2:'lift',3:'light',4:'lift',5:'light',6:'rest'}},phaseChecks:{},fn:[]};
 let S = load();
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return Object.assign(structuredClone(DEF),s,{settings:Object.assign(structuredClone(DEF.settings),s.settings||{})});}catch(e){}return structuredClone(DEF);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('Storage full. Export a backup');}}
@@ -390,7 +407,7 @@ function slotDoneCount(sl){return sl?sl.picks.filter(id=>sl.done[id]).length:0;}
 function dayCounts(k){const d=peekDay(k);if(!d)return false;if(d.gym)return true;return ['am','pm'].some(s=>{const sl=d[s];if(!sl)return false;const c=slotDoneCount(sl);return c>=3||(c>0&&c===sl.picks.length);});}
 function dayDoneTotal(k){const d=peekDay(k);if(!d)return 0;return ['am','pm'].reduce((a,s)=>a+slotDoneCount(d[s]),0)+(d.gym?3:0);}
 function isLoadType(t){if(t==='hard'||t==='strength')return true;const tp=TEMPLATES.find(x=>x.id===t);return !!(tp&&tp.load);}
-function dayLoaded(k){const d=peekDay(k);if(!d)return false;return ['am','pm'].some(s=>{const sl=d[s];return sl&&isLoadType(sl.type)&&slotDoneCount(sl)>0;})||!!d.gym;}
+function dayLoaded(k){const d=peekDay(k);if(!d)return false;return ['am','pm'].some(s=>{const sl=d[s];return sl&&slotDoneCount(sl)>0&&(isLoadType(sl.type)||sl.picks.some(id=>sl.done[id]&&(ex(id)||{}).tier==='lift'));})||!!d.gym;}
 function dayPain(k){const d=peekDay(k);if(!d)return {b:null,a:null};let b=null,a=null;for(const s of ['am','pm']){const sl=d[s];if(!sl)continue;if(sl.pb!=null&&b==null)b=sl.pb;if(sl.pa!=null)a=sl.pa;}return {b,a};}
 function dayFlare(k){const d=peekDay(k);if(!d)return null;
   if(d.check==='worse')return 'Shoulder worse the morning after loading';
@@ -409,21 +426,72 @@ function bestStreak(){let best=0,cur=0;const t=TODAY();for(let d=parseK(firstKey
 function weekStart(d=new Date()){const x=new Date(d);const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);x.setHours(0,0,0,0);return x;}
 function weekCount(){const s=weekStart();let n=0;for(let i=0;i<7;i++)if(dayCounts(dk(addDays(s,i))))n++;return n;}
 
+const wkType=d=>S.settings.week[new Date(d).getDay()];
+const isLoadPlan=w=>w==='lift'||w==='gym';
+function loadsThisWeek(){const s=weekStart();let n=0;for(let i=0;i<7;i++)if(dayLoaded(dk(addDays(s,i))))n++;return n;}
+function loadsPlanned(){return Object.values(S.settings.week).filter(isLoadPlan).length;}
+// alternate A and B: whichever wasn't done last
+function nextStrength(){const ks=Object.keys(S.days).filter(k=>k<TODAY()).sort().reverse();for(const k of ks)for(const s of ['pm','am']){const sl=S.days[k][s];if(sl&&slotDoneCount(sl)&&(sl.type==='strA'||sl.type==='strB'))return sl.type==='strA'?'strB':'strA';}return 'strA';}
 function suggestType(slot,pain){
-  if(slot==='am')return 'easy';
-  const yLoaded=dayLoaded(dk(addDays(new Date(),-1)));
-  const planned=S.settings.week[new Date().getDay()];
-  const load=planned==='gym'?'gymsun':'strength';
-  if(pain==null)return yLoaded?'easy':(planned==='lift'||planned==='gym'?load:'med');
-  if(pain>=5)return 'easy';
-  if(pain>=3)return yLoaded?'easy':'med';
-  if(yLoaded)return 'med';
-  return (planned==='lift'||planned==='gym')?load:'hard';
+  if(pain!=null&&pain>=5)return 'calm';
+  if(slot==='am')return 'morning';
+  const now=new Date(),w=wkType(now),back=n=>dayLoaded(dk(addDays(now,-n)));
+  if(back(1)||(pain!=null&&pain>=3)||isRed(dk(addDays(now,-1)))||isRed(dk(addDays(now,-2))))return 'light';
+  if(w==='gym')return 'gymsun';
+  if(w==='lift')return nextStrength();
+  // missed a strength day: catch up if it still leaves a clear day either side
+  if(w==='light'&&!back(2)&&!isLoadPlan(wkType(addDays(now,1))))return nextStrength();
+  return 'light';
 }
+/* ---- traffic light + progression ---- */
+// green: after-pain ≤3 and next morning same/better. amber: 4–5, rise ≥2, or next morning worse. red: 6+, or still up 2 days later
+function grade(k){const d=peekDay(k);if(!d||!dayLoaded(k))return null;
+  let pa=null,pb=null,rise=0;for(const s of ['am','pm']){const sl=d[s];if(!sl)continue;if(sl.pa!=null)pa=Math.max(pa??0,sl.pa);if(sl.pb!=null){pb=pb==null?sl.pb:Math.min(pb,sl.pb);if(sl.pa!=null)rise=Math.max(rise,sl.pa-sl.pb);}}
+  const chk=(peekDay(dk(addDays(parseK(k),1)))||{}).check;const p2=dayPain(dk(addDays(parseK(k),2))).b;
+  if(pa>=6||(chk==='worse'&&pb!=null&&p2!=null&&p2>=pb+2))return 'red';
+  if(pa>=4||rise>=2||chk==='worse')return 'amber';
+  if(pa==null||!chk)return 'unknown';
+  return 'green';}
+function isRed(k){return grade(k)==='red';}
+function redsLast14(){let n=0;for(let i=0;i<14;i++){const k=dk(addDays(new Date(),-i)),d=peekDay(k);if(!d)continue;if(isRed(k)||['am','pm'].some(s=>d[s]&&Math.max(d[s].pb??0,d[s].pa??0)>=6))n++;}return n;}
+function setsOn(id,k){const en=(S.days[k]&&S.days[k].entries||{})[id];return ((en&&en.sets)||[]).filter(x=>+x.r>0);}
+function topKg(st){return Math.max(0,...st.map(x=>+x.kg||0));}
+function exHistory(id){return Object.keys(S.days).filter(k=>k<TODAY()&&setsOn(id,k).length).sort().reverse();}
+function upsThisWeek(){const ws=dk(weekStart());let n=0;allEx().filter(e=>e.hi&&e.type!=='body').forEach(e=>{const h=exHistory(e.id);h.forEach((k,i)=>{if(k>=ws&&h[i+1]&&topKg(setsOn(e.id,k))>topKg(setsOn(e.id,h[i+1])))n++;});});return n;}
+const loadName=(e,v)=>e.type==='band'?bandName(v):v+' kg';
+// raw advice for one exercise, before the one-change-per-session limit
+function rawAdvice(e){
+  if(!e||!e.hi)return null;const h=exHistory(e.id);
+  if(!h.length)return {s:'new',t:'New exercise',m:`Start light: 2 sets of ${e.lo}, easy effort. Build to 3 sets next time if the morning after is fine.`};
+  const g=grade(h[0]),st=setsOn(e.id,h[0]),kg=topKg(st),en=S.days[h[0]].entries[e.id];
+  const down=()=>{const v=e.type==='band'?Math.max(1,kg-1):Math.floor(kg*.75*2)/2;return {s:'down',t:'Back off',m:e.type==='body'||!kg?'Use the easier version for a week.':v<kg&&v>0?`Drop to ${loadName(e,v)} for a week.`:'Use the easier version for a week.'};};
+  if(g==='red'||(g==='amber'&&h[1]&&grade(h[1])==='amber'))return down();
+  if(g==='amber')return {s:'hold',t:'Hold, one set fewer',m:'Last session stirred it up. Same load, drop one set.'};
+  if(g!=='green')return {s:'hold',t:'Hold',m:'Last time has no after-pain score or morning check, so keep the same load.'};
+  const full=k=>{const x=setsOn(e.id,k);return grade(k)==='green'&&x.length>=3&&x.every(y=>+y.r>=e.hi);};
+  if(!h[1]||!full(h[0])||!full(h[1])||topKg(setsOn(e.id,h[1]))!==kg)return {s:'hold',t:'Same load',m:`Aim for 3 sets of ${e.hi} in two good sessions running, then go up.`};
+  if(en.eff==='hard')return {s:'hold',t:'Same load',m:'Reps are there but it felt hard. Repeat until it feels manageable.'};
+  if((e.id==='L1'||e.id==='g10')&&!S.settings.ohOk)return {s:'hold',t:'Hold for physio check',m:'You\'ve earned a step up, but get overhead loading cleared first. Tick it off in Plan.'};
+  if(e.type==='body'&&!kg)return {s:'up',t:'Go up',m:e.id==='h19'?`Add 0.5 kg and go back to ${e.lo} reps.`:`Use a harder version (lower surface) and go back to ${e.lo} reps.`};
+  if(e.type==='band')return kg>0&&kg<bandNames().length?{s:'up',t:'Go up',m:`Try ${bandName(kg+1)} and go back to ${e.lo} reps.`}:{s:'hold',t:'Same band',m:kg?'You\'re on your heaviest band. Add reps, up to 20.':'Log which band you use so the app can move you up.'};
+  if(!kg)return {s:'hold',t:'Same load',m:'Log the weight so the app can move you up.'};
+  return {s:'up',t:'Go up',m:`Try ${kg+e.step} kg and go back to ${e.lo} reps. No weight that size? Take the reps up to 15–20 first.`};
+}
+function advice(id,type){const e=ex(id);const a=rawAdvice(e);if(!a||a.s!=='up')return a;
+  const pb=slotOf(TODAY(),ui.slot).pb;
+  if(pb!=null&&pb>=3)return {s:'hold',t:'Hold today',m:'Ready to go up, but not while pain is 3 or more.'};
+  if(upsThisWeek()>=2)return {s:'hold',t:'Ready next week',m:'You\'ve already gone up twice this week. Same load today.'};
+  const tp=TEMPLATES.find(x=>x.id===type);const el=tp?tp.items.map(i=>i[0]).filter(i=>{const r=rawAdvice(ex(i));return r&&r.s==='up';}):[];
+  // a lift already stretched past its top reps (no small enough weight) shouldn't block the others
+  const first=el.find(i=>setsOn(i,exHistory(i)[0]).some(x=>+x.r<=ex(i).hi))||el[0];
+  if(first&&first!==id)return {s:'hold',t:'Ready next',m:`One change per session, and today it's ${ex(first).n}. Same load here.`};
+  return a;}
+const advCol={up:'#248A3D',hold:'#6E6E73',down:'#D70015',new:'#0062CC'},advIc={up:'↑',hold:'=',down:'↓',new:'＋'};
+
 function makePicks(type,slot,keep=[]){
   if(type==='strength'||TEMPLATES.find(t=>t.id===type)){const tp=TEMPLATES.find(t=>t.id===type);return tp.items.map(i=>i[0]);}
   const n=slot==='am'?3:4;
-  const pool=allEx().filter(e=>e.tier===type&&e.src!=='lift').map(e=>({id:e.id,l:lastDone(e.id)||'0000',r:Math.random()}));
+  const pool=allEx().filter(e=>e.tier===type&&e.src!=='lift'&&!e.hide).map(e=>({id:e.id,l:lastDone(e.id)||'0000',r:Math.random()}));
   pool.sort((a,b)=>a.l===b.l?a.r-b.r:(a.l<b.l?-1:1));
   const out=[...keep];for(const p of pool){if(out.length>=Math.max(n,keep.length))break;if(!out.includes(p.id))out.push(p.id);}
   return out;
@@ -476,21 +544,21 @@ function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show'
 const A = {
   tab(el){ui.tab=el.dataset.v;window.scrollTo(0,0);render();},
   slot(el){ui.slot=el.dataset.v;render();},
-  type(el){const v=el.dataset.v;const yL=dayLoaded(dk(addDays(new Date(),-1)));if(yL&&isLoadType(v)&&ui.slot==='pm')toast('Heads up: you loaded it yesterday (48h rule)');setType(v);},
+  type(el){const v=el.dataset.v;const yL=dayLoaded(dk(addDays(new Date(),-1)));const y2=dayLoaded(dk(addDays(new Date(),-2)));if(yL&&y2&&isLoadType(v)&&!confirm('You\'ve loaded the shoulder two days running, and your flares came after a third. Load it anyway?'))return;if(yL&&isLoadType(v))toast('Heads up: you loaded it yesterday (48h rule)');setType(v);},
   toggle(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const v=!sl.done[id];setDone(id,v);if(v){const n=slotDoneCount(sl);if(n===sl.picks.length&&sl.pa==null)setTimeout(()=>{toast('Session complete 🎉');openSheet({t:'pain',w:'pa'});},350);}},
   openEx(el){openSheet({t:'ex',id:el.dataset.id});},
-  shuffle(){const sl=slotOf(TODAY(),ui.slot);const keep=sl.picks.filter(id=>sl.done[id]);const pool=allEx().filter(e=>e.tier===sl.type&&!keep.includes(e.id));
+  shuffle(){const sl=slotOf(TODAY(),ui.slot);const keep=sl.picks.filter(id=>sl.done[id]);const pool=allEx().filter(e=>e.tier===sl.type&&!e.hide&&!keep.includes(e.id));
     const n=ui.slot==='am'?3:4;const sh=pool.sort(()=>Math.random()-.5).map(e=>e.id);sl.picks=keep.concat(sh).slice(0,Math.max(n,keep.length));save();render();},
-  swap(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const cur=ex(id);const tier=['easy','med','hard'].includes(sl.type)?sl.type:cur.tier;const pool=allEx().filter(e=>e.tier===tier&&e.src!=='lift'&&!sl.picks.includes(e.id));if(!pool.length)return toast('No other '+tierLabel[tier]+' exercises');
+  swap(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const cur=ex(id);const tier=['easy','med','hard'].includes(sl.type)?sl.type:cur.tier;const pool=allEx().filter(e=>e.tier===tier&&e.src!=='lift'&&!e.hide&&!sl.picks.includes(e.id));if(!pool.length)return toast('No other '+tierLabel[tier]+' exercises');
     const nx=pool[Math.floor(Math.random()*pool.length)];sl.picks[sl.picks.indexOf(id)]=nx.id;save();render();},
   remove(el){const sl=slotOf(TODAY(),ui.slot);sl.picks=sl.picks.filter(x=>x!==el.dataset.id);delete sl.done[el.dataset.id];save();closeSheet();render();},
   addTo(){openSheet({t:'add'});},
   addPick(el){const sl=slotOf(TODAY(),ui.slot);if(!sl.type)sl.type='med';if(!sl.picks.includes(el.dataset.id))sl.picks.push(el.dataset.id);sl.manual=(sl.manual||[]).concat(el.dataset.id);save();closeSheet();render();toast('Added to '+(ui.slot==='am'?'morning':'evening'));},
   pain(el){openSheet({t:'pain',w:el.dataset.w});},
   setPain(el){const n=+el.dataset.n;const sl=slotOf(TODAY(),ui.slot);const w=ui.sheet.w;sl[w]=n;
-    if(w==='pb'){const sug=suggestType(ui.slot,n);if(!sl.type||slotDoneCount(sl)===0){sl.type=sug;sl.picks=makePicks(sug,ui.slot);}if(n>=7)toast('Rest today. Gentle isometrics only if comfortable');else toast('Suggested: '+typeName(sug));}
+    if(w==='pb'){const sug=suggestType(ui.slot,n);if(!sl.type||slotDoneCount(sl)===0){sl.type=sug;sl.picks=makePicks(sug,ui.slot);}if(n>=7)toast('Rest today. Gentle holds only if comfortable');else toast('Suggested: '+typeName(sug));}
     save();closeSheet();render();},
-  check(el){day().check=el.dataset.v;save();if(el.dataset.v==='worse')toast('Noted. Drop the load ~20% next strength session');render();},
+  check(el){day().check=el.dataset.v;save();if(el.dataset.v==='worse')toast('Noted. Next session\'s targets are adjusted');render();},
   restDay(){const d=day();if(d.rest){d.rest=false;save();render();return;}d.rest=true;
     if(restsInWeekUpTo(TODAY())>MAX_REST){d.rest=false;toast('Already '+MAX_REST+' rest days this week');return;}save();toast('Rest day logged. Streak safe 😴');render();},
   gym(){const d=day();d.gym=!d.gym;save();toast(d.gym?'Gym session logged (counts as a load day)':'Gym session removed');render();},
@@ -499,6 +567,12 @@ const A = {
   rest(el){const id=ui.sheet.id;const s=+el.dataset.s;T=null;startTimer(id,s,false,'rest');renderSheet();},
   rounds(el){const id=ui.sheet.id;const e=ex(id);const r=Math.max(1,Math.min(6,(e.rounds||1)+(+el.dataset.d)));S.ov[id]=Object.assign(S.ov[id]||{},{rounds:r});save();renderSheet();render();},
   setTier(el){const id=ui.sheet.id;S.ov[id]=Object.assign(S.ov[id]||{},{tier:el.dataset.v});save();renderSheet();render();},
+  hideEx(){const id=ui.sheet.id;S.ov[id]=Object.assign(S.ov[id]||{},{hide:!ex(id).hide});save();renderSheet();render();},
+  eff(el){const d=day();const en=d.entries[ui.sheet.id]=d.entries[ui.sheet.id]||{};en.eff=en.eff===el.dataset.v?null:el.dataset.v;save();renderSheet();},
+  ohOk(){S.settings.ohOk=!S.settings.ohOk;save();render();},
+  fnOpen(){openSheet({t:'fn'});},
+  fnSave(){const v=[0,1,2].map(i=>$('#fa'+i).value);if(v.some(x=>x===''||+x<0||+x>10))return toast('Score all three from 0 to 10');S.settings.acts=[0,1,2].map(i=>$('#fn'+i).value.trim()||DEF.settings.acts[i]);
+    S.fn=(S.fn||[]).filter(x=>x.k!==TODAY());S.fn.push({k:TODAY(),v:v.map(Number),hbb:$('#fhbb').value});save();closeSheet();render();toast('Check saved');},
   doneBtn(){const id=ui.sheet.id;const sl=slotOf(TODAY(),ui.slot);const v=!sl.done[id];setDone(id,v);renderSheet();if(v){toast('✓ Logged');}},
   addSet(){const id=ui.sheet.id;const d=day();const en=d.entries[id]=d.entries[id]||{};en.sets=en.sets||[];const last=en.sets[en.sets.length-1]||prevSets(id)[en.sets.length]||{r:'',kg:''};en.sets.push({r:last.r,kg:last.kg});save();renderSheet();},
   delSet(el){const d=day();const en=d.entries[ui.sheet.id];en.sets.splice(+el.dataset.i,1);save();renderSheet();},
@@ -528,7 +602,7 @@ const A = {
   tog(el){el.classList.toggle('on');},
   goal(el){/* handled by change */}
 };
-function typeName(t){const tp=TEMPLATES.find(x=>x.id===t);if(tp)return tp.n;return {easy:'Easy',med:'Medium',hard:'Hard',strength:'Strength'}[t]||t;}
+function typeName(t){const tp=TEMPLATES.find(x=>x.id===t);if(tp)return tp.n;return {easy:'Easy mix',med:'Medium mix',hard:'Hard mix'}[t]||t;}
 
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f){e.stopPropagation();f(el);}});
 document.addEventListener('change',e=>{const el=e.target;
@@ -537,7 +611,7 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='exkg'){const d=day();const en=d.entries[ui.sheet.id]=d.entries[ui.sheet.id]||{};en.kg=el.value===''?'':+el.value;save();}
   if(el.id==='bandsIn'){S.settings.bands=el.value;save();toast('Bands saved');}
   if(el.id==='goalIn'){const v=el.value;if(v==='')delete S.goals[ui.lift];else S.goals[ui.lift]=+v;save();render();}
-  if(el.id==='imp'&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.days)throw 0;S=Object.assign(structuredClone(DEF),d);save();closeSheet();render();toast('Backup restored');}catch(err){toast('That file isn\'t a valid backup');}};r.readAsText(el.files[0]);}
+  if(el.id==='imp'&&el.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.days)throw 0;S=Object.assign(structuredClone(DEF),d,{settings:Object.assign(structuredClone(DEF.settings),d.settings||{})});save();closeSheet();render();toast('Backup restored');}catch(err){toast('That file isn\'t a valid backup');}};r.readAsText(el.files[0]);}
 });
 document.addEventListener('input',e=>{if(e.target.id==='libq'){ui.libQ=e.target.value;renderLibList();}});
 
@@ -563,6 +637,8 @@ function renderSheet(){
     const tt=tplTarget(sl.type,e.id);
     h=shead('')+`<div class="row" style="margin:0 4px 14px;align-items:flex-start"><div class="ico lg t-${e.type}">${I[e.type]}</div><div class="grow"><div class="h2" style="margin:2px 0 6px;line-height:1.2">${esc(e.n)}</div><div class="row" style="gap:6px;flex-wrap:wrap">${tierBadge(e.tier)}${e.uni?`<span class="badge">${S.settings.oneArm==='right'?'Right arm':'Each side'}</span>`:''}<span class="badge">${esc(targetText(e,tt))}</span></div></div></div>`;
     if(e.caution)h+=`<div class="banner warn"><div class="bi">⚠️</div><div><b>Go steady</b><p>${esc(e.caution)}</p></div></div>`;
+    const ad=e.kind==='sets'?advice(e.id,sl.type):null;
+    if(ad)h+=`<div class="banner ${ad.s==='up'?'good':ad.s==='down'?'bad':'info'}"><div class="bi" style="font-weight:700;color:${advCol[ad.s]}">${advIc[ad.s]}</div><div><b>${esc(ad.t)}</b><p>${esc(ad.m)}</p></div></div>`;
     if(e.kind==='timed'){
       const C=2*Math.PI*92;const need=e.rounds||1;const got=en.rounds||0;
       h+=`<div class="card"><div class="timer"><div class="tring"><svg width="210" height="210"><circle cx="105" cy="105" r="92" stroke="var(--fill)" stroke-width="12" fill="none"/>${e.uni?`<circle cx="105" cy="105" r="92" stroke="rgba(0,0,0,.18)" stroke-width="12" fill="none" stroke-dasharray="2 ${C/2-2}" stroke-dashoffset="${-C/2+1}"/>`:''}<circle id="tfg" class="fg" cx="105" cy="105" r="92" stroke="#34C759" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><div class="tl"><div class="tt" id="tt">1:00</div><div class="ts" id="tsub">Ready</div></div></div>
@@ -576,6 +652,7 @@ function renderSheet(){
       <div class="sets">${sets.length?`<div class="srow shd"><span style="text-align:center">Set</span><span style="text-align:center">Reps</span><span style="text-align:center">${e.type==='band'?'Band':'kg'}</span><span></span></div>`:''}
       ${sets.map((x,i)=>`<div class="srow"><span class="sn">${i+1}</span><input type="number" inputmode="numeric" data-set="${i}" data-f="r" value="${x.r}" placeholder="${prev[i]?prev[i].r:''}">${e.type==='band'?bandSelect(`data-set="${i}" data-f="kg"`,x.kg,prev[i]&&prev[i].kg?bandName(prev[i].kg):''):`<input type="number" inputmode="decimal" step="0.5" data-set="${i}" data-f="kg" value="${x.kg}" placeholder="${prev[i]?prev[i].kg:''}">`}<button class="del" data-a="delSet" data-i="${i}">${I.trash}</button></div>`).join('')}</div>
       <button class="link" data-a="addSet" style="margin-top:6px">${I.plus} Add set</button>
+      ${sets.length?`<div class="h3" style="margin:12px 0 8px">How hard was the last set?</div><div class="seg" style="margin:0">${[['easy','Easy'],['ok','2–4 reps left'],['hard','Near my limit']].map(([v,l])=>`<button class="${en.eff===v?'on':''}" data-a="eff" data-v="${v}">${l}</button>`).join('')}</div>`:''}
       <div class="row" style="margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep);gap:8px"><div class="grow h3">Rest timer</div><button class="btn grey sm" data-a="rest" data-s="60">60s</button><button class="btn grey sm" data-a="rest" data-s="90">90s</button><button class="btn grey sm" data-a="rest" data-s="120">2m</button></div>
       ${T&&T.id===e.id&&T.mode==='rest'?`<div class="timer"><div class="tring" style="width:150px;height:150px;margin-top:8px"><svg width="150" height="150" viewBox="0 0 210 210"><circle cx="105" cy="105" r="92" stroke="var(--fill)" stroke-width="14" fill="none"/><circle id="tfg" class="fg" cx="105" cy="105" r="92" stroke="#5856D6" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="${2*Math.PI*92}" stroke-dashoffset="0"/></svg><div class="tl"><div class="tt" id="tt" style="font-size:38px">0:00</div><div class="ts" id="tsub"></div></div></div></div>`:''}</div>`;
     }
@@ -583,6 +660,7 @@ function renderSheet(){
     h+=`<div class="sect">Photo</div><div class="card" style="padding:12px">${photoCache[e.id]?`<img src="${photoCache[e.id]}" style="width:100%;border-radius:12px;display:block" alt="">`:`<div class="empty" style="padding:14px">Add a photo of yourself in the position, or a screenshot from your physio's Wibbi page</div>`}
     <div class="row" style="gap:8px;margin-top:10px"><label class="btn grey sm" style="flex:1">${photoCache[e.id]?'Replace photo':'Add photo'}<input type="file" accept="image/*" id="photoIn" style="display:none"></label>${photoCache[e.id]?`<button class="btn red sm" data-a="delPhoto">Remove</button>`:''}</div></div>`;
     if(['easy','med','hard'].includes(e.tier)||e.src==='physio')h+=`<div class="sect">Difficulty group</div><div class="seg">${['easy','med','hard'].map(t=>`<button class="${e.tier===t?'on':''}" data-a="setTier" data-v="${t}">${tierLabel[t]}</button>`).join('')}</div>`;
+    if(['easy','med','hard'].includes(e.tier))h+=`<button class="btn grey" data-a="hideEx" style="margin-top:8px">${e.hide?'Hidden from random picks (tap to allow)':'Don\'t pick this for me'}</button>`;
     h+=`<button class="btn ${isDone?'grey':'green'}" data-a="doneBtn" style="margin-top:8px">${isDone?'Done ✓ (tap to undo)':'Mark as done'}</button>`;
     if(sl.picks.includes(e.id))h+=`<button class="btn red" data-a="remove" data-id="${e.id}" style="margin-top:10px">Remove from ${ui.slot==='am'?'morning':'evening'}</button>`;
     if(e.src==='custom')h+=`<button class="btn red" data-a="delCustom" style="margin-top:10px">Delete exercise</button>`;
@@ -607,6 +685,11 @@ function renderSheet(){
     <p class="small" style="margin:8px 16px 0">Data lives on this iPhone only. Export now and then. Opening from the Home Screen icon keeps your data safest.</p>
     <button class="btn red" data-a="reset" style="margin-top:24px">Reset everything</button>`;
   }
+  else if(s.t==='fn'){
+    const last=(S.fn||[]).slice(-1)[0];
+    h=shead('4-week check')+`<p class="sub" style="margin:-4px 4px 12px">Three things your shoulder makes harder. Score each 0 (can't do it) to 10 (as good as before the problem). Keep the same three each time.</p><div class="card">${[0,1,2].map(i=>`<div class="row" style="gap:8px;margin-bottom:10px"><input id="fn${i}" class="field" style="flex:1;min-width:0" value="${esc(S.settings.acts[i])}"><input id="fa${i}" class="field" style="width:72px;text-align:center" type="number" inputmode="numeric" min="0" max="10" placeholder="${last?last.v[i]:'0–10'}"></div>`).join('')}
+    <div class="h3" style="margin:14px 0 8px">How high does your right thumb reach up your back?</div><select id="fhbb" class="field">${['Back pocket','Waistband','Mid back','Between shoulder blades'].map(x=>`<option ${last&&last.hbb===x?'selected':''}>${x}</option>`).join('')}</select></div><button class="btn" data-a="fnSave">Save check</button>`;
+  }
   else if(s.t==='new'){
     h=shead('New exercise')+`<div class="card"><input id="nn" class="field" placeholder="Name"><div class="sect" style="margin-left:0">Type</div>
     <select id="nt" class="field"><option value="iso">Isometric</option><option value="band">Band</option><option value="weight">Weights</option><option value="mobility">Mobility / stretch</option><option value="body">Bodyweight</option><option value="legs">Legs</option></select>
@@ -622,8 +705,8 @@ function renderSheet(){
 
 /* ============================ VIEWS ============================ */
 function exRow(e,{a='openEx',sl=null,tt=null,check=false}={}){
-  const done=sl&&sl.done[e.id];
-  return `<div class="item ${done?'done':''}">${check?`<button class="check ${done?'on':''}" data-a="toggle" data-id="${e.id}">${I.check}</button>`:''}${photoCache[e.id]?`<div class="ico" data-a="${a}" data-id="${e.id}" style="background:url('${photoCache[e.id]}') center/cover"></div>`:`<div class="ico t-${e.type}" data-a="${a}" data-id="${e.id}">${I[e.type]}</div>`}<div class="grow" data-a="${a}" data-id="${e.id}"><div class="name">${esc(e.n)}</div><div class="meta">${esc(targetText(e,tt))}${e.caution?' · ⚠️':''}</div></div>${check&&!done&&!TEMPLATES.find(t=>t.id===sl.type)?`<button class="iconbtn" style="width:30px;height:30px;background:none;color:var(--ter)" data-a="swap" data-id="${e.id}">${I.swap}</button>`:`<span data-a="${a}" data-id="${e.id}">${I.chev}</span>`}</div>`;
+  const done=sl&&sl.done[e.id];const ad=check&&!done&&e.kind==='sets'?advice(e.id,sl.type):null;
+  return `<div class="item ${done?'done':''}">${check?`<button class="check ${done?'on':''}" data-a="toggle" data-id="${e.id}">${I.check}</button>`:''}${photoCache[e.id]?`<div class="ico" data-a="${a}" data-id="${e.id}" style="background:url('${photoCache[e.id]}') center/cover"></div>`:`<div class="ico t-${e.type}" data-a="${a}" data-id="${e.id}">${I[e.type]}</div>`}<div class="grow" data-a="${a}" data-id="${e.id}"><div class="name">${esc(e.n)}</div><div class="meta">${esc(targetText(e,tt))}${e.caution?' · ⚠️':''}</div>${ad?`<div class="meta" style="color:${advCol[ad.s]};font-weight:600">${advIc[ad.s]} ${esc(ad.t)}</div>`:''}</div>${check&&!done&&!TEMPLATES.find(t=>t.id===sl.type)?`<button class="iconbtn" style="width:30px;height:30px;background:none;color:var(--ter)" data-a="swap" data-id="${e.id}">${I.swap}</button>`:`<span data-a="${a}" data-id="${e.id}">${I.chev}</span>`}</div>`;
 }
 function ringSVG(frac,size=96,sw=12,col='#FF2D55'){const r=(size-sw)/2,C=2*Math.PI*r;return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-opacity=".18" stroke-width="${sw}" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,frac))}" style="transition:stroke-dashoffset .8s"/></svg>`;}
 
@@ -633,35 +716,36 @@ function viewToday(){
   let h=`<div class="head"><div><div class="eyebrow">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}</div><div class="ltitle">Today</div></div><button class="iconbtn" data-a="settings">${I.gear}</button></div>`;
   h+=`<div class="card hero"><div class="ring">${ringSVG(wc/tgt)}<div class="rl"><div><b>${wc}<span style="font-size:15px;color:var(--sec)">/${tgt}</span></b><span>THIS WEEK</span></div></div></div>
     <div class="grow"><div class="row" style="gap:18px"><div class="stat"><div class="num">${st}<small> ${st===1?'day':'days'}</small></div><div class="small">🔥 Streak</div></div><div class="stat"><div class="num">${dayDoneTotal(k)}</div><div class="small">Done today</div></div></div>
-    <div class="small" style="margin-top:8px">${dayCounts(k)?'✅ Today counts. Nice.':restOk(k)?'😴 Rest day. Streak is safe.':'3 exercises in either session keeps the streak.'}</div></div></div>`;
+    <div class="small" style="margin-top:8px">${dayCounts(k)?'✅ Today counts. Nice.':restOk(k)?'😴 Rest day. Streak is safe.':'3 exercises in either session keeps the streak.'}<br>🏋️ Loaded sessions this week: <b>${loadsThisWeek()} of ${loadsPlanned()}</b></div></div></div>`;
   // morning-after check
   const y=dk(addDays(now,-1));
   if(dayLoaded(y)&&!d.check){h+=`<div class="card fade"><div class="h3">How's the shoulder vs yesterday?</div><div class="small" style="margin:2px 0 12px">You loaded it yesterday. This is the 24-hour check.</div><div class="row" style="gap:8px"><button class="btn grey sm" style="flex:1" data-a="check" data-v="better">👍 Better</button><button class="btn grey sm" style="flex:1" data-a="check" data-v="same">😐 Same</button><button class="btn grey sm" style="flex:1;color:var(--red)" data-a="check" data-v="worse">👎 Worse</button></div></div>`;}
   // flare / rule banners
   const fl=[k,y].map(dayFlare).find(Boolean);
-  if(fl)h+=`<div class="banner bad"><div class="bi">🔥</div><div><b>Flare watch</b><p>${esc(fl)}. Stick to Easy or Medium and drop the next lifting session by about 20%. If it isn't settling within a few days, contact your physio.</p></div></div>`;
-  else if(dayLoaded(y)&&ui.slot==='pm')h+=`<div class="banner info"><div class="bi">⏸️</div><div><b>Lifting rest day</b><p>You loaded the shoulder yesterday. Give it 48 hours: Easy or Medium today.</p></div></div>`;
-  if(d.check==='better'||d.check==='same')h+=`<div class="banner good"><div class="bi">✅</div><div><b>Shoulder handled yesterday well</b><p>Keep the same load, or add a little next time.</p></div></div>`;
+  if(fl)h+=`<div class="banner bad"><div class="bi">🔥</div><div><b>Flare watch</b><p>${esc(fl)}. Light or Flare day only until you're back to normal for 2 days. If it isn't settling within a few days, contact your physio.</p></div></div>`;
+  else if(dayLoaded(y)&&ui.slot==='pm')h+=`<div class="banner info"><div class="bi">⏸️</div><div><b>Lifting rest day</b><p>You loaded the shoulder yesterday. Give it 48 hours: Light today.</p></div></div>`;
+  if(d.check==='better'||d.check==='same')h+=`<div class="banner good"><div class="bi">✅</div><div><b>Shoulder handled yesterday well</b><p>Next session's targets take this into account.</p></div></div>`;
+  const rd=redsLast14();if(rd>=2)h+=`<div class="banner bad"><div class="bi">📞</div><div><b>Time to call your physio</b><p>${rd} red days in the last two weeks. PhysioWakefield: 01924 898 784.</p></div></div>`;
   // slot
   h+=`<div class="seg">${[['am','☀️ Morning'],['pm','🌙 Evening']].map(([v,l])=>{const s2=d[v];const c=slotDoneCount(s2);return `<button class="${ui.slot===v?'on':''}" data-a="slot" data-v="${v}">${l}${c?` · ${c}✓`:''}</button>`;}).join('')}</div>`;
   // pain
   const pb=sl.pb,pa=sl.pa;
   h+=`<div class="painbox"><button data-a="pain" data-w="pb"><div class="pn ${pb==null?'none':''}" style="${pb!=null?'background:'+painColor(pb):''}">${pb??'–'}</div><div><div class="h3" style="font-size:15px">Pain now</div><div class="small">${pb==null?'Tap to rate':PAIN[pb].t}</div></div></button>
     <button data-a="pain" data-w="pa"><div class="pn ${pa==null?'none':''}" style="${pa!=null?'background:'+painColor(pa):''}">${pa??'–'}</div><div><div class="h3" style="font-size:15px">After</div><div class="small">${pa==null?'Rate when done':PAIN[pa].t}</div></div></button></div>`;
-  if(pb!=null&&pb>=7)h+=`<div class="banner bad"><div class="bi">🛑</div><div><b>High pain today</b><p>Rest it. Gentle isometrics only if they're comfortable. Contact your physio if it doesn't settle.</p></div></div>`;
+  if(pb!=null&&pb>=7)h+=`<div class="banner bad"><div class="bi">🛑</div><div><b>High pain today</b><p>Rest it. Gentle holds only if they're comfortable. Contact your physio if it doesn't settle.</p></div></div>`;
   // type chips
   const sug=suggestType(ui.slot,pb);
   if(!sl.type){sl.type=sug;sl.picks=makePicks(sug,ui.slot);save();}
   if(['easy','med','hard'].includes(sl.type)){const man=sl.manual||[];const ok=sl.picks.filter(id=>{const e=ex(id);return e&&(sl.done[id]||man.includes(id)||e.tier===sl.type);});
     if(ok.length!==sl.picks.length){sl.picks=makePicks(sl.type,ui.slot,ok);save();}}
-  const types=[['easy','Easy','c-easy'],['med','Medium','c-med'],['hard','Hard','c-hard'],['strength','Strength','c-strength']];
-  if(S.settings.week[new Date().getDay()]==='gym'||sl.type==='gymsun')types.splice(3,0,['gymsun','Gym','c-strength']);
-  const isTpl=TEMPLATES.find(t=>t.id===sl.type&&t.id!=='strength'&&t.id!=='gymsun');
+  const types=(ui.slot==='am'?[['morning','Morning','c-easy']]:[['light','Light','c-easy'],['strA','Strength A','c-strength'],['strB','Strength B','c-strength'],['gymsun','Gym','c-strength']]).concat([['calm','Flare day','c-easy'],['easy','Easy mix','c-easy'],['med','Medium mix','c-med'],['hard','Hard mix','c-hard']]);
+  const si=types.findIndex(x=>x[0]===sug);if(si>0)types.unshift(types.splice(si,1)[0]);
+  const isTpl=TEMPLATES.find(t=>t.id===sl.type&&!types.some(x=>x[0]===t.id));
   h+=`<div class="row between" style="margin:0 4px 8px"><div class="eyebrow">Session</div><div class="small">Suggested: <b style="color:var(--blue)">${typeName(sug)}</b>${pb==null?' (rate pain to refine)':''}</div></div>`;
   h+=`<div class="chips">${types.map(([v,l,c])=>`<button class="chip ${c} ${sl.type===v?'on':''} ${sug===v?'sugg':''}" data-a="type" data-v="${v}">${l}</button>`).join('')}<button class="chip c-train ${isTpl?'on':''}" data-a="tplPicker">${isTpl?esc(isTpl.n):'Training day…'}</button></div>`;
   // list
-  const done=slotDoneCount(sl),tot=sl.picks.length;
-  h+=`<div class="card flush"><div style="padding:14px 16px 4px"><div class="row between"><div class="h3">${ui.slot==='am'?'Morning':'Evening'} · ${typeName(sl.type)}</div><div class="small" style="font-variant-numeric:tabular-nums">${done}/${tot}</div></div><div class="progressbar"><i style="width:${tot?done/tot*100:0}%"></i></div></div>
+  const done=slotDoneCount(sl),tot=sl.picks.length;const cur=TEMPLATES.find(x=>x.id===sl.type);
+  h+=`<div class="card flush"><div style="padding:14px 16px 4px"><div class="row between"><div class="h3">${ui.slot==='am'?'Morning':'Evening'} · ${typeName(sl.type)}</div><div class="small" style="font-variant-numeric:tabular-nums">${done}/${tot}</div></div><div class="progressbar"><i style="width:${tot?done/tot*100:0}%"></i></div>${cur&&cur.warm?'<div class="small" style="padding:8px 0 6px"><b>Warm up first (4 min):</b> stick flexion ×10, light band pull-apart at belly height 2 × 15, rock back ×10. Lower each rep over 3 sec, rest 60–90 sec between sets.</div>':''}</div>
   <div class="list">${sl.picks.map(id=>{const e=ex(id);return e?exRow(e,{sl,tt:tplTarget(sl.type,id),check:true}):'';}).join('')||'<div class="empty">No exercises yet</div>'}</div>
   <div class="actions">${['easy','med','hard'].includes(sl.type)?`<button class="link" data-a="shuffle">${I.shuffle} Shuffle</button>`:''}<button class="link" data-a="addTo">${I.plus} Add exercise</button></div></div>`;
   if(tot&&done===tot&&pa==null)h+=`<button class="btn" data-a="pain" data-w="pa">Rate pain after session</button>`;
@@ -680,18 +764,19 @@ function viewPlan(){
   <ul class="bul" style="margin-top:12px">${ph.focus.map(f=>`<li>${f}</li>`).join('')}</ul></div>`;
   h+=`<div class="sect">Move on when</div><div class="card flush list cl">${ph.crit.map((c,i)=>{const k=p+'-'+i,on=S.phaseChecks[k];return `<div class="item" data-a="pcheck" data-k="${k}"><span class="check ${on?'on':''}">${I.check}</span><div class="grow" style="font-size:16px">${c}</div></div>`;}).join('')}</div>`;
   if(ph.crit.every((c,i)=>S.phaseChecks[p+'-'+i])&&p<4)h+=`<button class="btn" data-a="phase" data-v="${p+1}">Move to Phase ${p+2}: ${PHASES[p+1].n} →</button>`;
+  h+=`<div class="sect">Overhead work</div><div class="card flush list cl"><div class="item" data-a="ohOk"><span class="check ${S.settings.ohOk?'on':''}">${I.check}</span><div class="grow"><div style="font-size:16px">Physio has cleared heavier overhead work</div><div class="small">Until ticked, the app won't raise your shoulder press or landmine press</div></div></div></div>`;
   // week
   const td=new Date().getDay();const order=[1,2,3,4,5,6,0];const names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  h+=`<div class="sect">Weekly rhythm</div><div class="card"><div class="week">${order.map(d=>{const w=WEEKTYPES[S.settings.week[d]];return `<button class="${d===td?'today':''}" data-a="wk" data-d="${d}"><span class="d">${names[d]}</span><span class="e">${w.e}</span><span>${w.l}</span></button>`;}).join('')}</div><p class="small" style="margin-top:10px">Tap a day to change it. Keep lifting days ≥48h apart. Morning: 5-min easy set. Evening: main session.</p></div>`;
+  h+=`<div class="sect">Weekly rhythm</div><div class="card"><div class="week">${order.map(d=>{const w=WEEKTYPES[S.settings.week[d]];return `<button class="${d===td?'today':''}" data-a="wk" data-d="${d}"><span class="d">${names[d]}</span><span class="e">${w.e}</span><span>${w.l}</span></button>`;}).join('')}</div><p class="small" style="margin-top:10px">Tap a day to change it. Keep lifting days ≥48h apart. Morning: the same 3 moves. Evening: main session. Miss a strength day and the app offers a catch-up when there's room.</p></div>`;
   // templates
-  h+=`<div class="sect">Training days</div><div class="card flush list">${['Your lifts','Phase 3 home','Phase 4 home','Gym'].map(g=>{const n=TEMPLATES.filter(t=>t.grp===g).length;const ic=g==='Gym'?'t-weight':g==='Your lifts'?'t-weight':'t-legs';return `<div class="item" data-a="tplPicker"><div class="ico ${ic}">${g.includes('home')?I.legs:I.weight}</div><div class="grow"><div class="name">${g}</div><div class="meta">${n} day${n>1?'s':''}</div></div>${I.chev}</div>`;}).join('')}</div>`;
+  h+=`<div class="sect">Training days</div><div class="card flush list">${[...new Set(TEMPLATES.map(t=>t.grp))].map(g=>{const n=TEMPLATES.filter(t=>t.grp===g).length;const ic=g.includes('home')?'t-legs':'t-weight';return `<div class="item" data-a="tplPicker"><div class="ico ${ic}">${g.includes('home')?I.legs:I.weight}</div><div class="grow"><div class="name">${g}</div><div class="meta">${n} day${n>1?'s':''}</div></div>${I.chev}</div>`;}).join('')}</div>`;
   // rules
-  h+=`<div class="sect">Pain rules</div><div class="card"><ul class="bul"><li><b>During:</b> pain up to 3/10 is OK. It should feel like work, not pain.</li><li><b>Next morning:</b> back to your normal baseline. If it's worse, drop the load next time.</li><li><b>48 hours</b> between loaded sessions (lifts, hard set, gym).</li><li>Consistency beats intensity. An easy 3 still counts.</li><li><b>Rest days</b> (planned 😴 here, or the Rest button on Today) keep your streak, up to ${MAX_REST} a week.</li></ul>
+  h+=`<div class="sect">Pain rules</div><div class="card"><ul class="bul"><li><b>🟢 Green:</b> pain after is 3 or less, and next morning is same or better. Hit the top reps on all 3 sets in two green sessions and that lift goes up.</li><li><b>🟠 Amber:</b> pain after is 4–5, it rose by 2, or next morning is worse. Same load, one set fewer.</li><li><b>🔴 Red:</b> pain 6 or more, or still up two days later. Load drops by about a quarter.</li><li><b>One lift goes up per session</b>, two per week at most.</li><li><b>48 hours</b> between loaded sessions. Never three days running.</li><li>Consistency beats intensity. An easy 3 still counts.</li><li><b>Rest days</b> (planned 😴 here, or the Rest button on Today) keep your streak, up to ${MAX_REST} a week.</li></ul>
   <div style="margin-top:12px">${ZONES.map(([lo,hi,l,c])=>`<div class="row" style="gap:10px;margin:6px 0"><div class="pn" style="width:44px;height:28px;font-size:13px;border-radius:8px;background:${painColor(lo)}">${lo}–${hi}</div><span style="font-size:15px">${l}</span></div>`).join('')}</div></div>`;
-  h+=`<div class="sect">Gym return</div><div class="card"><div class="h3" style="color:#248A3D">Safe now</div><ul class="bul"><li>Cable and machine rows, chest press machine</li><li>Lat pulldown in front</li><li>Light dumbbells below shoulder height, all leg work</li></ul>
+  h+=`<div class="sect">Gym return</div><div class="card"><div class="h3" style="color:#248A3D">Safe now</div><ul class="bul"><li>Cable and machine rows, chest press machine</li><li>Lat pulldown in front, cable rotations</li><li>Light dumbbells below shoulder height, all leg work</li></ul>
   <div class="h3" style="color:#C93400;margin-top:10px">Later (Phase 4–5)</div><ul class="bul"><li>DB bench press, light DB overhead press</li><li>Pull-ups / chin-ups, assisted first</li></ul>
   <div class="h3" style="color:#D70015;margin-top:10px">Avoid or limit for good</div><ul class="bul"><li>Upright rows</li><li>Behind-the-neck press or pulldown</li><li>Heavy barbell bench with flared elbows</li><li>Deep dips</li></ul></div>`;
-  h+=`<div class="sect">See your physio or GP if</div><div class="card"><ul class="bul"><li>Sudden new weakness</li><li>Pain that doesn't settle with rest</li><li>Night pain waking you (worse than usual)</li><li>New clicking, catching or locking</li><li>Numbness or tingling down the arm</li></ul></div>
+  h+=`<div class="sect">See your physio or GP if</div><div class="card"><ul class="bul"><li>No clear improvement after about 12 weeks of steady work</li><li>Sudden new weakness</li><li>Pain that doesn't settle with rest</li><li>Night pain waking you (worse than usual)</li><li>New clicking, catching or locking</li><li>Numbness or tingling down the arm</li><li><b>Same day:</b> can't lift the arm after an injury, or a red, hot shoulder or fever</li><li><b>999:</b> chest pain with breathlessness, sweating or pain spreading to the arm or jaw</li></ul></div>
   <a class="btn grey" href="https://login.wibbi.com" target="_blank" rel="noopener" style="text-decoration:none;margin-top:6px">▶︎ Open my physio programme (Wibbi)</a>
   <p class="small" style="text-align:center;margin:10px 0 0">PhysioWakefield · 01924 898 784 · Client ID on your sheet</p>`;
   return h;
@@ -755,14 +840,17 @@ function viewProgress(){
   h+=`<div class="sect">Consistency · last 16 weeks</div><div class="card"><div class="heat">${cells}</div><div class="legend"><span><i class="dot" style="background:var(--fill2)"></i>None</span><span><i class="dot" style="background:#B7EBC4"></i>1–2</span><span><i class="dot" style="background:#5FD27D"></i>3–5</span><span><i class="dot" style="background:#25A244"></i>6+</span><span><i class="dot" style="background:#D6D5FF"></i>Rest</span><span><i class="dot" style="box-shadow:inset 0 0 0 2px var(--red)"></i>Flare</span></div><div class="small" style="margin-top:4px">Columns are weeks, Mon at top.</div></div>`;
   h+=`<div class="sect">Pain · last 30 days</div><div class="card">${painChart()}</div>`;
   // lifts
-  const liftIds=['L1','L2','L3','L4','L5','p24','p23','p22','p4','p3','p2','g1','g2','g3','g4','g5','g6','h1'].concat(S.custom.filter(c=>c.kind==='sets').map(c=>c.id));
-  const withData=liftIds.filter(id=>liftData(id).length||id.startsWith('L'));
+  const liftIds=['r1','r2','r3','L3','L1','h19','g8','g9','L2','L4','L5','p24','p23','p22','p4','p3','p2','g1','g2','g3','g4','g5','g6','g7','g10','h1'].concat(S.custom.filter(c=>c.kind==='sets').map(c=>c.id));
+  const withData=liftIds.filter(id=>liftData(id).length||['r1','r2','r3','L1','L3'].includes(id));
   if(!withData.includes(ui.lift))ui.lift='L1';
   const data=liftData(ui.lift);const first=data[0],last=data[data.length-1];
   h+=`<div class="sect">Strength</div><div class="chips">${withData.map(id=>`<button class="chip c-strength ${ui.lift===id?'on':''}" data-a="lift" data-v="${id}">${esc(ex(id).n)}</button>`).join('')}</div>
   <div class="card"><div class="row between"><div><div class="h3">${esc(ex(ui.lift).n)}</div><div class="small">Heaviest set per session</div></div>${last&&ex(ui.lift).type==='band'?`<div style="text-align:right"><div class="num" style="font-size:20px;font-weight:700">${esc(bandName(last.kg))}</div><div class="small">Band level ${last.kg}</div></div>`:last?`<div style="text-align:right"><div class="num" style="font-size:24px;font-weight:700">${last.kg}<small style="font-size:14px;color:var(--sec)"> kg</small></div><div class="small" style="color:${last.kg>=first.kg?'#248A3D':'var(--red)'}">${last.kg>=first.kg?'▲':'▼'} ${Math.abs(Math.round((last.kg-first.kg)*10)/10)} kg since start</div></div>`:''}</div>
   <div style="margin-top:10px">${liftChart(ui.lift)}</div>
   <div class="row between" style="margin-top:12px;padding-top:12px;border-top:.5px solid var(--sep)"><span class="h3">🎯 Target (kg)</span><input id="goalIn" class="field" type="number" inputmode="decimal" step="0.5" style="width:100px;text-align:center" value="${S.goals[ui.lift]??''}" placeholder="Set"></div></div>`;
+  // 4-week function check
+  const fn=S.fn||[],lf=fn[fn.length-1],avg=x=>Math.round(x.v.reduce((a,b)=>a+b,0)/3*10)/10;const due=!lf||dk(addDays(parseK(lf.k),28))<=TODAY();
+  h+=`<div class="sect">What your shoulder can do</div><div class="card">${lf?`<div class="row between"><div><div class="h3">Average ${avg(lf)}/10</div><div class="small">${parseK(lf.k).toLocaleDateString('en-GB',{day:'numeric',month:'short'})} · thumb reaches: ${esc(lf.hbb)}</div></div>${fn.length>1?`<div class="num" style="font-size:20px;font-weight:700;color:${avg(lf)>=avg(fn[0])?'#248A3D':'var(--red)'}">${avg(lf)>=avg(fn[0])?'+':''}${Math.round((avg(lf)-avg(fn[0]))*10)/10}</div>`:''}</div><div class="small" style="margin:8px 0 12px">A change of 2 or more is a real difference.</div>`:'<div class="small" style="margin-bottom:12px">Pain scores only tell half the story. Score three everyday things now, then every 4 weeks.</div>'}<button class="btn ${due?'':'grey'} sm" data-a="fnOpen">${lf?(due?'Check due':'Update check'):'Do first check'}</button></div>`;
   // flares
   const fl=Object.keys(S.days).sort().reverse().map(k=>[k,dayFlare(k)]).filter(x=>x[1]).slice(0,6);
   h+=`<div class="sect">Recent flares</div><div class="card flush list">${fl.length?fl.map(([k,f])=>`<div class="item" style="min-height:50px"><div class="ico" style="background:rgba(255,59,48,.12);color:var(--red)">🔥</div><div class="grow"><div class="name" style="font-size:16px">${parseK(k).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</div><div class="meta" style="white-space:normal">${esc(f)}</div></div></div>`).join(''):'<div class="empty">No flares logged 👌</div>'}</div>`;
