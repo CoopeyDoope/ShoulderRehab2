@@ -502,6 +502,12 @@ function makePicks(type,slot,keep=[]){
   const out=[...keep];for(const p of pool){if(out.length>=Math.max(n,keep.length))break;if(!out.includes(p.id))out.push(p.id);}
   return out;
 }
+// gentle fixed sessions can still be swapped; strength and gym stay fixed so lifts can progress
+const SWAPPABLE=['easy','med','hard','morning','light','calm'];
+function swapPool(type,cur){return allEx().filter(e=>{if(e.src==='lift'||e.hide)return false;
+  if(type==='calm')return e.tier==='easy'&&(e.type==='iso'||e.type==='mobility');
+  if(type==='morning'||type==='light')return e.tier==='easy';
+  return e.tier===(['easy','med','hard'].includes(type)?type:cur.tier);});}
 function tplTarget(type,id){const tp=TEMPLATES.find(t=>t.id===type);if(!tp)return null;const it=tp.items.find(i=>i[0]===id);return it?it[1]:null;}
 
 /* ============================ AUDIO / TIMER ============================ */
@@ -553,9 +559,9 @@ const A = {
   type(el){const v=el.dataset.v;const yL=dayLoaded(dk(addDays(new Date(),-1)));const y2=dayLoaded(dk(addDays(new Date(),-2)));if(yL&&y2&&isLoadType(v)&&!confirm('You\'ve loaded the shoulder two days running, and your flares came after a third. Load it anyway?'))return;if(yL&&isLoadType(v))toast('Heads up: you loaded it yesterday (48h rule)');setType(v);},
   toggle(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const v=!sl.done[id];setDone(id,v);if(v){const n=slotDoneCount(sl);if(n===sl.picks.length&&sl.pa==null)setTimeout(()=>{toast('Session complete 🎉');openSheet({t:'pain',w:'pa'});},350);}},
   openEx(el){openSheet({t:'ex',id:el.dataset.id});},
-  shuffle(){const sl=slotOf(TODAY(),ui.slot);const keep=sl.picks.filter(id=>sl.done[id]);const pool=allEx().filter(e=>e.tier===sl.type&&!e.hide&&!keep.includes(e.id));
-    const n=ui.slot==='am'?3:4;const sh=pool.sort(()=>Math.random()-.5).map(e=>e.id);sl.picks=keep.concat(sh).slice(0,Math.max(n,keep.length));save();render();},
-  swap(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const cur=ex(id);const tier=['easy','med','hard'].includes(sl.type)?sl.type:cur.tier;const pool=allEx().filter(e=>e.tier===tier&&e.src!=='lift'&&!e.hide&&!sl.picks.includes(e.id));if(!pool.length)return toast('No other '+tierLabel[tier]+' exercises');
+  shuffle(){const sl=slotOf(TODAY(),ui.slot);const keep=sl.picks.filter(id=>sl.done[id]);const pool=swapPool(sl.type).filter(e=>!keep.includes(e.id));
+    const tp=TEMPLATES.find(x=>x.id===sl.type);const n=tp?tp.items.length:ui.slot==='am'?3:4;const sh=pool.sort(()=>Math.random()-.5).map(e=>e.id);sl.picks=keep.concat(sh).slice(0,Math.max(n,keep.length));save();render();},
+  swap(el){const id=el.dataset.id;const sl=slotOf(TODAY(),ui.slot);const cur=ex(id);const pool=swapPool(sl.type,cur).filter(e=>!sl.picks.includes(e.id));if(!pool.length)return toast('Nothing else to swap in');
     const nx=pool[Math.floor(Math.random()*pool.length)];sl.picks[sl.picks.indexOf(id)]=nx.id;save();render();},
   remove(el){const sl=slotOf(TODAY(),ui.slot);sl.picks=sl.picks.filter(x=>x!==el.dataset.id);delete sl.done[el.dataset.id];save();closeSheet();render();},
   addTo(){openSheet({t:'add'});},
@@ -712,7 +718,7 @@ function renderSheet(){
 /* ============================ VIEWS ============================ */
 function exRow(e,{a='openEx',sl=null,tt=null,check=false}={}){
   const done=sl&&sl.done[e.id];const ad=check&&!done&&e.kind==='sets'?advice(e.id,sl.type):null;
-  return `<div class="item ${done?'done':''}">${check?`<button class="check ${done?'on':''}" data-a="toggle" data-id="${e.id}">${I.check}</button>`:''}${photoCache[e.id]?`<div class="ico" data-a="${a}" data-id="${e.id}" style="background:url('${photoCache[e.id]}') center/cover"></div>`:`<div class="ico t-${e.type}" data-a="${a}" data-id="${e.id}">${I[e.type]}</div>`}<div class="grow" data-a="${a}" data-id="${e.id}"><div class="name">${esc(e.n)}</div><div class="meta">${esc(targetText(e,tt))}${e.caution?' · ⚠️':''}</div>${ad?`<div class="meta" style="color:${advCol[ad.s]};font-weight:600">${advIc[ad.s]} ${esc(ad.t)}</div>`:''}</div>${check&&!done&&!TEMPLATES.find(t=>t.id===sl.type)?`<button class="iconbtn" style="width:30px;height:30px;background:none;color:var(--ter)" data-a="swap" data-id="${e.id}">${I.swap}</button>`:`<span data-a="${a}" data-id="${e.id}">${I.chev}</span>`}</div>`;
+  return `<div class="item ${done?'done':''}">${check?`<button class="check ${done?'on':''}" data-a="toggle" data-id="${e.id}">${I.check}</button>`:''}${photoCache[e.id]?`<div class="ico" data-a="${a}" data-id="${e.id}" style="background:url('${photoCache[e.id]}') center/cover"></div>`:`<div class="ico t-${e.type}" data-a="${a}" data-id="${e.id}">${I[e.type]}</div>`}<div class="grow" data-a="${a}" data-id="${e.id}"><div class="name">${esc(e.n)}</div><div class="meta">${esc(targetText(e,tt))}${e.caution?' · ⚠️':''}</div>${ad?`<div class="meta" style="color:${advCol[ad.s]};font-weight:600">${advIc[ad.s]} ${esc(ad.t)}</div>`:''}</div>${check&&!done&&SWAPPABLE.includes(sl.type)?`<button class="iconbtn" style="width:30px;height:30px;background:none;color:var(--ter)" data-a="swap" data-id="${e.id}">${I.swap}</button>`:`<span data-a="${a}" data-id="${e.id}">${I.chev}</span>`}</div>`;
 }
 function ringSVG(frac,size=96,sw=12,col='#FF2D55'){const r=(size-sw)/2,C=2*Math.PI*r;return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-opacity=".18" stroke-width="${sw}" fill="none"/><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="${col}" stroke-width="${sw}" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,frac))}" style="transition:stroke-dashoffset .8s"/></svg>`;}
 
@@ -751,9 +757,9 @@ function viewToday(){
   h+=`<div class="chips">${types.map(([v,l,c])=>`<button class="chip ${c} ${sl.type===v?'on':''} ${sug===v?'sugg':''}" data-a="type" data-v="${v}">${l}</button>`).join('')}<button class="chip c-train ${isTpl?'on':''}" data-a="tplPicker">${isTpl?esc(isTpl.n):'Training day…'}</button></div>`;
   // list
   const done=slotDoneCount(sl),tot=sl.picks.length;const cur=TEMPLATES.find(x=>x.id===sl.type);
-  h+=`<div class="card flush"><div style="padding:14px 16px 4px"><div class="row between"><div class="h3">${ui.slot==='am'?'Morning':'Evening'} · ${typeName(sl.type)}</div><div class="small" style="font-variant-numeric:tabular-nums">${done}/${tot}</div></div><div class="progressbar"><i style="width:${tot?done/tot*100:0}%"></i></div>${cur&&cur.warm?'<div class="small" style="padding:8px 0 6px"><b>Warm up first (4 min):</b> stick flexion ×10, light band pull-apart at belly height 2 × 15, rock back ×10. Lower each rep over 3 sec, rest 60–90 sec between sets.</div>':''}</div>
+  h+=`<div class="card flush"><div style="padding:14px 16px 4px"><div class="row between"><div class="h3">${sl.type==='morning'&&ui.slot==='am'?'Morning':(ui.slot==='am'?'Morning':'Evening')+' · '+typeName(sl.type)}</div><div class="small" style="font-variant-numeric:tabular-nums">${done}/${tot}</div></div><div class="progressbar"><i style="width:${tot?done/tot*100:0}%"></i></div>${cur&&cur.warm?'<div class="small" style="padding:8px 0 6px"><b>Warm up first (4 min):</b> stick flexion ×10, light band pull-apart at belly height 2 × 15, rock back ×10. Lower each rep over 3 sec, rest 60–90 sec between sets.</div>':''}</div>
   <div class="list">${sl.picks.map(id=>{const e=ex(id);return e?exRow(e,{sl,tt:tplTarget(sl.type,id),check:true}):'';}).join('')||'<div class="empty">No exercises yet</div>'}</div>
-  <div class="actions">${['easy','med','hard'].includes(sl.type)?`<button class="link" data-a="shuffle">${I.shuffle} Shuffle</button>`:''}<button class="link" data-a="addTo">${I.plus} Add exercise</button></div></div>`;
+  <div class="actions">${SWAPPABLE.includes(sl.type)?`<button class="link" data-a="shuffle">${I.shuffle} Shuffle</button>`:''}<button class="link" data-a="addTo">${I.plus} Add exercise</button></div></div>`;
   if(tot&&done===tot&&pa==null)h+=`<button class="btn" data-a="pain" data-w="pa">Rate pain after session</button>`;
   // gym
   h+=`<div class="card row" style="margin-top:14px"><div class="ico t-weight">${I.weight}</div><div class="grow"><div class="h3">${d.gym?'Gym session logged':'Did shoulders at the gym?'}</div><div class="small">${d.gym?'Counts as a load day for the 48h rule':'Log it so the 48h rule knows'}</div></div><button class="btn ${d.gym?'grey':''} sm" data-a="gym">${d.gym?'Undo':'Log'}</button></div>`;
